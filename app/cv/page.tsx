@@ -196,6 +196,39 @@ export default function Page() {
 
         {/* Other */}
         <Section title={t('OTHER', 'その他')}>
+          <CVItem
+            year="2026.4"
+            text={
+              <>
+                {t(
+                  'Doc(k)s (French experimental poetry review), 5e série, hors-série « Japon » — works published',
+                  'フランスの実験詩誌『Doc(k)s』第5シリーズ 日本特集号 — 作品掲載',
+                )}
+                <span className="text-gray-400">
+                  {' '}
+                  [
+                  <a
+                    href="https://youtu.be/sbUEB13TdcY"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="transition-opacity hover:opacity-50"
+                  >
+                    DeepSea
+                  </a>
+                  ] [
+                  <a
+                    href="https://youtu.be/KOUrPfp-pdE"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="transition-opacity hover:opacity-50"
+                  >
+                    inside window
+                  </a>
+                  ] [嘘.nako]
+                </span>
+              </>
+            }
+          />
           <CVItemWithLink
             year="2026.2"
             linkText={t(
