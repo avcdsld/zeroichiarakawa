@@ -108,7 +108,7 @@ export default function Page() {
               'Electronic Literature Organization, オンライン',
             )}
             works="[BUGCAT]"
-            href="https://stars.library.ucf.edu/elo2026/elo_exhibition"
+            href="https://projects.cah.ucf.edu/mediaartsexhibits/elo2026/work/16"
           />
           <CVItemLink
             year="2026.5"
