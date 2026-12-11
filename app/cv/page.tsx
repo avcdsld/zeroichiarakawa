@@ -98,6 +98,19 @@ export default function Page() {
             href="https://www.katevassgalerie.com/emergence"
           />
           <CVItemLink
+            year="2026.7"
+            text={t(
+              'ELO 2026 Online Exhibition',
+              'ELO 2026 オンライン展示',
+            )}
+            venue={t(
+              'Electronic Literature Organization, Online',
+              'Electronic Literature Organization, オンライン',
+            )}
+            works="[BUGCAT]"
+            href="https://projects.cah.ucf.edu/mediaartsexhibits/elo2026/work/16"
+          />
+          <CVItemLink
             year="2026.5"
             text={t(
               'Kotoruru Indépendant Exhibition',
