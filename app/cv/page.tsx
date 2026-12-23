@@ -99,10 +99,7 @@ export default function Page() {
           />
           <CVItemLink
             year="2026.7"
-            text={t(
-              'ELO 2026 Online Exhibition',
-              'ELO 2026 オンライン展示',
-            )}
+            text={t('ELO 2026 Online Exhibition', 'ELO 2026 オンライン展示')}
             venue={t(
               'Electronic Literature Organization, Online',
               'Electronic Literature Organization, オンライン',
@@ -207,6 +204,23 @@ export default function Page() {
           />
         </Section>
 
+        {/* Curation */}
+        <Section title={t('CURATION', 'キュレーション')}>
+          <CVItemLink
+            year="2025.9"
+            text={t(
+              'Computational Poetry Exhibition',
+              '展覧会「計算する詩 / Computational Poetry」',
+            )}
+            venue={t('NEORT++, Tokyo', 'NEORT++, 東京')}
+            works={t(
+              'Co-curator, with Yusuke Shono',
+              '共同キュレーター（Yusuke Shono と共同）',
+            )}
+            href="https://two.neort.io/ja/exhibitions/computational_poetry"
+          />
+        </Section>
+
         {/* Other */}
         <Section title={t('OTHER', 'その他')}>
           <CVItem
@@ -249,6 +263,29 @@ export default function Page() {
               '「Shape of c(>_<。)」（KAOMOZI）— パンフレット寄稿 [440]',
             )}
             href="https://kaomozi.bandcamp.com/merch/shape-of-c-performance-pamphlet-standard-edition"
+          />
+          <CVItem
+            year="2025.10"
+            text={t(
+              <a
+                href="https://themassage.jp/en/archives/27052"
+                target="_blank"
+                rel="noreferrer"
+                className="transition-opacity hover:opacity-50"
+              >
+                &quot;Computational Poetry: Thinking in the Language of
+                Code&quot; (MASSAGE MAGAZINE) — article
+              </a>,
+              <a
+                href="https://themassage.jp/archives/26979"
+                target="_blank"
+                rel="noreferrer"
+                className="transition-opacity hover:opacity-50"
+              >
+                「計算する詩 — コードという言語で思考すること」（MASSAGE
+                MAGAZINE）— 記事執筆
+              </a>,
+            )}
           />
         </Section>
 
