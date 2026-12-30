@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>今年のはず</title>
+    <meta name="date" content="2026-12-31" />
+    <meta
+      name="description"
+      content="動くはず、鳴くはず、壊れるはず。2026年の振り返り。"
+    />
+    <meta name="author" content="荒川零一" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="今年のはず" />
+    <meta
+      property="og:description"
+      content="動くはず、鳴くはず、壊れるはず。2026年の振り返り。"
+    />
+    <meta
+      property="og:url"
+      content="https://zeroichiarakawa.com/diary/hazu-2026"
+    />
+    <meta
+      property="og:image"
+      content="https://zeroichiarakawa.com/diary/hazu-2026-og.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        background: #0a0a0b;
+        color: #d4d4d8;
+        font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho',
+          'Noto Serif CJK JP', 'Noto Serif JP', serif;
+        font-size: 17px;
+        line-height: 2.05;
+        -webkit-text-size-adjust: 100%;
+      }
+      nav,
+      main {
+        max-width: 34em;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      nav {
+        padding-top: 24px;
+      }
+      main {
+        padding-top: 88px;
+        padding-bottom: 96px;
+      }
+      a {
+        color: inherit;
+        text-decoration-color: #52525b;
+        text-underline-offset: 0.25em;
+      }
+      nav a {
+        color: #a1a1aa;
+        font-size: 13px;
+        text-decoration: none;
+      }
+      a:hover {
+        opacity: 0.6;
+      }
+      h1,
+      h2 {
+        color: #f4f4f5;
+        font-weight: 600;
+        line-height: 1.6;
+      }
+      h1 {
+        margin: 0;
+        font-size: 28px;
+      }
+      h2 {
+        margin: 4em 0 1.2em;
+        font-size: 19px;
+      }
+      p {
+        margin: 0 0 1.4em;
+      }
+      .sep {
+        margin: 3.4em 0;
+        text-align: center;
+        color: #71717a;
+        font-size: 14px;
+        line-height: 1;
+      }
+      header {
+        margin-bottom: 72px;
+      }
+      header p {
+        margin: 12px 0 0;
+        color: #a1a1aa;
+        font-size: 14px;
+      }
+      pre {
+        margin: 2em 0;
+        overflow-x: auto;
+        font-size: 15px;
+        line-height: 2;
+      }
+      code {
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: 600;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 2.4em 0;
+      }
+      ul,
+      ul + p {
+        font-size: 14px;
+        line-height: 1.85;
+      }
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      ul + p {
+        margin-top: 2.4em;
+      }
+      li {
+        margin-bottom: 0.8em;
+        overflow-wrap: anywhere;
+      }
+      footer {
+        margin-top: 88px;
+        color: #a1a1aa;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="/diary">← 日記</a></nav>
+    <main>
+      <header>
+        <h1>今年のはず</h1>
+        <p>荒川零一<br />2026年12月31日</p>
+      </header>
+      <p>
+        2026年を振り返ると、はずがたくさん出てきた。動くはず、鳴くはず、壊れるはず…。よく見ると、残っているのは外れたはずばかりである。当たったはずは、たぶんすぐに忘れてしまう。
+      </p>
+      <p>
+        振り返りを文章にしようとして、去年の暮れにつくった年賀状のコードを掘り出してきた。
+      </p>
+      <pre><code>const now = new Year(2026).run
+expect(now).toThrow(Unexpected)
+</code></pre>
+      <p>
+        2026年を実体化して走らせると、予期しないものが飛び出してくるつもりのコードである。午年なので、馬と
+        run をかけてある。しかし Claude はこれを、動きません、と言う。Year
+        が定義されていないそうである。
+      </p>
+      <p>
+        ブラウザなら動く気がする、と言ってみた。ブラウザでも動きませんと言う。つくったときに、動くことは確かめたはずなんだけど、と言うと、去年のやりとりの記録から
+        Google ドライブの中まで探してきて、見つかりませんと言う。JavaScript
+        の種類が違うんじゃないかと聞いたら、種類ごとに試した結果が表になって出てきた。むむむ…
+      </p>
+      <p class="sep">❖</p>
+      <p>
+        2月に、《Still Alive, Or
+        Not》という作品をアメリカへ郵送した。同じコードを、紙にはペンで手が痛くなるまで書き、電子ペーパーにも印字し、ブロックチェーンにも書き込んでみた。ブロックチェーンに書いたものはずっと残るはずだとよく言われる。ただそれはかなり疑わしい。
+      </p>
+      <p>
+        6月に、《BUGCAT》という作品を期間限定でオンライン展示する準備をしていた。昔ブロックチェーンの上で大きな被害を出したプログラムの欠陥を、1匹に1つずつ受け継いだ、5匹のネコである。条件が揃ったときに撫でると「にゃー」と鳴く。先に条件を揃えておけば必ず鳴くはずと考えて、コードに添えるコメントにそう書いたのだが、動かしてみると鳴かなかった。見落とされていた条件がそこにはあった。
+      </p>
+      <p>
+        8月に Lumen Prize
+        というアートの賞に落ちた。受かるはずだとは思っていなかったのに、メールを開けたら悲しかった。どこかで期待していたらしい。やまなしメディア芸術アワードにも落ちた。
+      </p>
+      <p>
+        10月に、NEORT++
+        ギャラリーで「自己破壊芸術展」という展覧会があった。Ethereum
+        というブロックチェーンには、まさにその名前の SELF DESTRUCT
+        という命令がある。呼ばれたプログラムは自分を消すはずなのだが、2年前の改修から、ほとんどの場合、消えなくなった。持っているお金だけがどこかへ送られて、プログラムはそのままそこに残っている。
+      </p>
+      <p>
+        その展覧会に、《assumevalid》という作品を出した。Bitcoin
+        のプログラムに実際にある設定の名前で、「正しいはず」という意味だ。Bitcoin
+        は人を信用しないで、何でも自分で計算して確かめるのだが、古い取引の署名については、ここまでは正しいはず、と言って素通りさせている。全部確かめていると、いつまでも使いはじめられないからである。
+      </p>
+      <p>
+        私の作品は、中身を何も確かめないで動くブロックチェーンである。そこに自分の書いた短い小説を5篇、くじ引きのような計算が当たるたびに1文字ずつ書き込んでいって、書き終えたものは紙の冊子にして会場に置くことにした。展覧会の初日に、綴じるホチキスがないことに気がついた。コンビニの機械が留めてくれるかもしれないと思って調べたら、留めるのは自分でやるらしい。結局、コンビニでホチキスを買って留めた。
+      </p>
+      <p class="sep">❖</p>
+      <p>
+        年賀状の実物を引っぱり出してみた。2行のコードのうしろを、横線だけでできた馬が走っている。インクは使っていない。紙を押してへこませたところが馬である。
+      </p>
+      <p>
+        <img
+          src="/diary/hazu-2026.jpg"
+          width="1200"
+          height="1686"
+          alt="2026年の年賀状。白いはがきに、横線のへこみだけで走る馬が描かれ、その上に2行のコードが刷られている"
+        />
+      </p>
+      <p>
+        Year も同じで、わざと書いていない。だんだん思い出してきた。Year
+        とは何か、年が run するとはどういうことか、何を Unexpected
+        として投げるのか。それは2行の外に、もらった人が書く。書けば動く。書かれていないところが、読む人にコードを書かせる。私はこれを生産的不在と呼んで論文にした。去年の私は自分で書いてみて、動くことを確かめたのだった。
+      </p>
+      <p>
+        はがきの下のほうには、説明の小さなシールまで貼ってある。「これはプログラムのコードで書いた詩です。走り出した2026年が、予期しない例外となることを期待しています。」
+      </p>
+      <p>
+        その2026年が今日で終わる。コードの詩をどんどん書いて、研究の中心にもなるはずだったが、だんだん逸れてきている。しかも、逸れた先のほうが、いいものができている気がする。これは予期していなかった。
+      </p>
+      <p>
+        ところで年賀状に貼った説明書きには、このままでは動きません、続きはご自分で書いてください、という旨が抜けている。
+      </p>
+      <p>わかる人は、わかってくれているはずである。</p>
+      <h2>参考文献</h2>
+      <ul>
+        <li>
+          荒川零一「<a href="https://doi.org/10.60236/semioticstudies.4_2"
+            >スマートコントラクト作品における生産的不在：空所がコードを生むとき</a
+          >」『記号学研究』第4巻第1号、2026年、15-28頁
+        </li>
+        <li>
+          Ballet, Guillaume, Vitalik Buterin, and Dankrad Feist. “<a
+            href="https://eips.ethereum.org/EIPS/eip-6780"
+            >EIP-6780: SELFDESTRUCT only in same transaction</a
+          >.” <em>Ethereum Improvement Proposals</em>, no. 6780, March 2023.
+        </li>
+        <li>
+          Beiko, Tim. “<a href="https://eips.ethereum.org/EIPS/eip-7569"
+            >EIP-7569: Hardfork Meta - Dencun</a
+          >.” <em>Ethereum Improvement Proposals</em>, no. 7569, December 2023.
+        </li>
+        <li>
+          Bitcoin Core. “<a href="https://bitcoincore.org/en/releases/0.14.0/"
+            >Bitcoin Core 0.14.0</a
+          >.” 8 March 2017.
+        </li>
+      </ul>
+      <p>2026年の活動は <a href="/cv">CV</a> にあります。</p>
+      <footer>
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja"
+          >Copyleft</a
+        >
+        🄯 2026 Zeroichi Arakawa.
+      </footer>
+    </main>
+  </body>
+</html>
