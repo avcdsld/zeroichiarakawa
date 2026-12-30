@@ -299,6 +299,19 @@ export default function Page() {
         {/* Publications */}
         <Section title={t('PUBLICATIONS', '論文')}>
           <PublicationItem
+            year="2026.12"
+            title={t(
+              '「スマートコントラクト作品における生産的不在：空所がコードを生むとき」 (in Japanese)',
+              '「スマートコントラクト作品における生産的不在：空所がコードを生むとき」',
+            )}
+            href="https://doi.org/10.60236/semioticstudies.4_2"
+            venue={t(
+              'The Japanese Journal of Semiotic Studies 4(1), pp. 15-28 (peer-reviewed)',
+              '『記号学研究』第4巻第1号、15-28頁（査読あり）',
+            )}
+            doi="10.60236/semioticstudies.4_2"
+          />
+          <PublicationItem
             year="2026.6"
             title={t(
               '"Verificational Reading: Code Beyond Interpretation"',
