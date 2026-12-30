@@ -99,6 +99,13 @@ export default function Page() {
           />
           <CVItemLink
             year="2026.7"
+            text="IAMAS OPEN HOUSE 2026"
+            venue={t('IAMAS, Online', 'IAMAS, オンライン')}
+            works="[BUGCAT｜Feeding]"
+            href="https://www.iamas.ac.jp/news/iamas-open-house-2026/"
+          />
+          <CVItemLink
+            year="2026.7"
             text={t('ELO 2026 Online Exhibition', 'ELO 2026 オンライン展示')}
             venue={t(
               'Electronic Literature Organization, Online',
