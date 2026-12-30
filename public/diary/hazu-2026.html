@@ -108,35 +108,18 @@
         height: auto;
         margin: 2.4em 0;
       }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-      }
-      table,
-      ul {
+      ul,
+      ul + p {
         font-size: 14px;
         line-height: 1.85;
-      }
-      th,
-      td {
-        padding: 0.8em 0;
-        border-bottom: 1px solid #27272a;
-        text-align: left;
-        vertical-align: top;
-        font-weight: 400;
-      }
-      th:first-child,
-      td:first-child {
-        width: 4em;
-        white-space: nowrap;
-      }
-      th {
-        color: #a1a1aa;
       }
       ul {
         margin: 0;
         padding: 0;
         list-style: none;
+      }
+      ul + p {
+        margin-top: 2.4em;
       }
       li {
         margin-bottom: 0.8em;
@@ -232,70 +215,6 @@ expect(now).toThrow(Unexpected)
         はがきの下のほうには、説明の小さなシールまで貼ってある。「これはプログラムのコードで書いた詩です。走り出した2026年が、予期しない例外となることを期待しています。」このままでは動きません、続きはご自分で書いてください、というところが抜けている。
       </p>
       <p>わかってくれているはずである。</p>
-      <h2>二〇二六年の記録</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>月</th>
-            <th>できごと</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>2月</td>
-            <td>
-              メールアート企画 The Latency Ledger に《Still Alive, Or
-              Not》を出品。KAOMOZI「Shape of
-              c(&gt;_&lt;。)」のパンフレットに寄稿
-            </td>
-          </tr>
-          <tr>
-            <td>4月</td>
-            <td>
-              フランスの実験詩誌 Doc(k)s の日本特集号に《DeepSea》《inside
-              window》《嘘.nako》を掲載
-            </td>
-          </tr>
-          <tr>
-            <td>5月</td>
-            <td>言ルル アンデパンダン展に《Opcode Fountain》を出品</td>
-          </tr>
-          <tr>
-            <td>6月</td>
-            <td>
-              論文 “Verificational Reading: Code Beyond Interpretation” が
-              electronic book review に掲載
-            </td>
-          </tr>
-          <tr>
-            <td>7月</td>
-            <td>
-              IAMAS Open House 2026 で《BUGCAT｜Feeding》を公開。ELO 2026
-              のオンライン展示に《BUGCAT》を出品
-            </td>
-          </tr>
-          <tr>
-            <td>9月</td>
-            <td>
-              Kate Vass Galerie の EMERGENCE に《Executed Poetry for
-              JavaScript》を出品
-            </td>
-          </tr>
-          <tr>
-            <td>10月</td>
-            <td>
-              NEORT++
-              の自己破壊芸術展に《assumevalid》《upgradeTo(Leviathan)》を出品
-            </td>
-          </tr>
-          <tr>
-            <td>12月</td>
-            <td>
-              論文「スマートコントラクト作品における生産的不在：空所がコードを生むとき」の『記号学研究』への掲載が決まる
-            </td>
-          </tr>
-        </tbody>
-      </table>
       <h2>参考文献</h2>
       <ul>
         <li>
@@ -335,6 +254,7 @@ expect(now).toThrow(Unexpected)
           >.” 2026.
         </li>
       </ul>
+      <p>二〇二六年の活動は <a href="/cv">CV</a> にあります。</p>
       <footer>
         <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja"
           >Copyleft</a
