@@ -162,7 +162,7 @@ export default function Page() {
               '山口情報芸術センター [YCAM], 山口',
             )}
             works="[DeepSea]"
-            href="https://www.ycam.jp/events/2024/exhibition-of-award-winning-works/"
+            href="https://www.ycam.jp/events/2024/exhibition-of-generative-art-award-winning-works/"
           />
           <CVItemLink
             year="2024.4"
