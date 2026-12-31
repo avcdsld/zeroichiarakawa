@@ -246,6 +246,7 @@ Conceptual in nature yet grounded in the real resource of the world computer, it
         descriptionJa:
           'コード詩とは、プログラムのコードで書かれた詩のことである。コード詩には様々なものがある。⼀般的な詩のように⽂章として読ませるもの、アルゴリズムを読ませるもの、実⾏結果が⼤事なもの、実⾏プロセスが⼤事なもの、インタラクションできるもの、などなど。この詩集では、私がつくった数⼗篇のコード詩を紹介している。特定のプログラミング言語の知識がなくてもわかるように、簡単な図とともに解説を書いた。これらの作品は、コードでないと表現できないものだ。コードは新しい表現媒体である。そして、コードはとても楽しい。この本を通して、コードの持つ⾯⽩さや可能性を少しでも感じてもらえたら幸いである。',
         externalUrls: [
+          '/works/code-poetry-collection.pdf',
           'https://techbookfest.org/product/7dDePxSf3JnzJJrrbPvwnC',
         ],
         year: '2023',
