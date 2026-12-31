@@ -9,6 +9,8 @@ import { BackLink } from '#/ui/back-link';
 import { FadeLink } from '#/ui/fade-link';
 
 function linkLabel(url: string) {
+  // PDFs hosted on this site (public/) have no hostname to show.
+  if (url.startsWith('/') && url.endsWith('.pdf')) return 'PDF';
   try {
     return new URL(url).hostname.replace(/^www\./, '');
   } catch {
