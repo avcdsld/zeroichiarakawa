@@ -37,7 +37,7 @@ public class Main extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         // ページの側は、この印を見て端末の写真を並べる。
-        settings.setUserAgentString(settings.getUserAgentString() + " KirokuApp/1");
+        settings.setUserAgentString(settings.getUserAgentString() + " LogApp/1");
 
         view.setWebViewClient(new WebViewClient() {
             @Override

@@ -1,7 +1,7 @@
 {
   "id": "/log",
-  "name": "記録",
-  "short_name": "記録",
+  "name": "log",
+  "short_name": "log",
   "lang": "ja",
   "start_url": "/log/write",
   "scope": "/log",

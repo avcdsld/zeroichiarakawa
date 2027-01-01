@@ -1,5 +1,5 @@
 #!/bin/sh
-# 記録アプリの APK を作る。要るのは JDK と、Android SDK の build-tools と platform だけ。
+# log アプリの APK を作る。要るのは JDK と、Android SDK の build-tools と platform だけ。
 #
 #   ANDROID_HOME=~/Library/Android/sdk sh android/build.sh
 #
@@ -22,5 +22,5 @@ javac -encoding UTF-8 --release 17 -cp "$jar" -d out/classes $(find src out/java
 
 [ -f key.jks ] || keytool -genkeypair -keystore key.jks -storepass android -alias log \
   -keyalg RSA -keysize 3072 -validity 20000 -dname CN=log
-"$tools/apksigner" sign --ks key.jks --ks-pass pass:android --out out/kiroku.apk out/aligned.apk
-echo "android/out/kiroku.apk"
+"$tools/apksigner" sign --ks key.jks --ks-pass pass:android --out out/log.apk out/aligned.apk
+echo "android/out/log.apk"

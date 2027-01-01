@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-export const inApp = () => navigator.userAgent.includes('KirokuApp/');
+export const inApp = () => navigator.userAgent.includes('LogApp/');
 
 /**
  * きのうと今日に撮った写真を並べる。Android アプリの中でだけ出る。

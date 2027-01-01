@@ -89,7 +89,7 @@ export default function Page() {
           href="/log"
           className="text-xs tracking-[0.3em] text-gray-400 transition-opacity hover:opacity-50"
         >
-          {t('LOG →', '記録 →')}
+          LOG →
         </FadeLink>
       </section>
 

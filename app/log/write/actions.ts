@@ -141,7 +141,7 @@ export async function addDevice(json: string, hello: boolean) {
     if (!/^https:/.test(device.endpoint)) throw new Error('宛先が読めません');
     if (hello)
       await send(device, {
-        title: '記録',
+        title: 'log',
         body: '朝の下書きができたら、ここに知らせます。',
         url: '/log/write',
       });
