@@ -1,10 +1,11 @@
 'use client';
 
+import type { CSSProperties } from 'react';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
-import { menuData } from '#/lib/menu-data';
+import { menuData, type Photo } from '#/lib/menu-data';
 import { t, TBlock } from '#/lib/i18n';
-import { WORK_DETAIL_SIZES } from '#/lib/work-image';
+import { workDetailWidth } from '#/lib/work-image';
 import { BackLink } from '#/ui/back-link';
 import { FadeLink } from '#/ui/fade-link';
 
@@ -16,6 +17,44 @@ function linkLabel(url: string) {
   } catch {
     return url;
   }
+}
+
+// Centred on the text column and, from md up, wider than it. From xl the corner
+// links stay on screen, so the image leaves them their margin.
+function WorkFigure({
+  photo,
+  alt,
+  priority,
+}: {
+  photo: Photo;
+  alt: string;
+  priority?: boolean;
+}) {
+  const width = workDetailWidth(photo.width, photo.height);
+  return (
+    <figure
+      className="relative left-1/2 mb-16 w-full -translate-x-1/2 md:w-[min(var(--photo-width),100vw-6rem)] xl:w-[min(var(--photo-width),100vw-17rem)]"
+      style={{ '--photo-width': `${width}px` } as CSSProperties}
+    >
+      <div className="bg-gray-1000">
+        <Image
+          src={photo.src}
+          alt={alt}
+          width={photo.width}
+          height={photo.height}
+          sizes={`(min-width: 768px) ${width}px, 100vw`}
+          priority={priority}
+          className="w-full"
+          style={{ height: 'auto' }}
+        />
+      </div>
+      {photo.caption && (
+        <figcaption className="mt-3 text-xs text-gray-400">
+          {t(photo.caption, photo.captionJa ?? photo.caption)}
+        </figcaption>
+      )}
+    </figure>
+  );
 }
 
 // Text between ``` fences is rendered as a code block, the rest as prose.
@@ -55,7 +94,7 @@ export function WorkDetail({
   image,
 }: {
   slug: string;
-  image: string | null;
+  image: Photo | null;
 }) {
   const index = works.findIndex((item) => item.slug === 'works/' + slug);
   const menuItem = works[index];
@@ -82,40 +121,10 @@ export function WorkDetail({
           )}
         </header>
 
-        {image && (
-          <div className="bg-gray-1000 mb-16">
-            <Image
-              src={image}
-              alt={menuItem.name}
-              width={800}
-              height={600}
-              sizes={WORK_DETAIL_SIZES}
-              priority
-              className="w-full"
-              style={{ height: 'auto' }}
-            />
-          </div>
-        )}
+        {image && <WorkFigure photo={image} alt={menuItem.name} priority />}
 
         {menuItem.photos?.map((photo) => (
-          <figure key={photo.src} className="mb-16">
-            <div className="bg-gray-1000">
-              <Image
-                src={photo.src}
-                alt={menuItem.name}
-                width={photo.width}
-                height={photo.height}
-                sizes={WORK_DETAIL_SIZES}
-                className="w-full"
-                style={{ height: 'auto' }}
-              />
-            </div>
-            {photo.caption && (
-              <figcaption className="mt-3 text-xs text-gray-400">
-                {t(photo.caption, photo.captionJa ?? photo.caption)}
-              </figcaption>
-            )}
-          </figure>
+          <WorkFigure key={photo.src} photo={photo} alt={menuItem.name} />
         ))}
 
         {menuItem.description && (

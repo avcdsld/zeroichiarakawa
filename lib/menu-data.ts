@@ -163,8 +163,8 @@ export const menuData: Section[] = [
         photos: [
           {
             src: '/images/computational-poetry-exhibition.jpg',
-            width: 960,
-            height: 720,
+            width: 2400,
+            height: 1800,
             caption: '"Computational Poetry", NEORT++, Tokyo, 2025',
             captionJa: '展覧会「計算する詩」NEORT++、東京、2025年',
           },

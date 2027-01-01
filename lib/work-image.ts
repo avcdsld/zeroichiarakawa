@@ -15,5 +15,12 @@ export function workCardImage(item: Item): string | null {
 export const WORK_CARD_SIZES =
   '(min-width: 1024px) 320px, (min-width: 640px) 45vw, 90vw';
 
-// The detail image spans the max-w-3xl column.
-export const WORK_DETAIL_SIZES = '(min-width: 768px) 720px, 100vw';
+// Images on a detail page reach past the text, as far as three limits allow:
+// the page (1104px), the height of a laptop screen (720px), so that a whole
+// image can be seen at once, and the file's own pixels. They never get narrower
+// than the text column (672px).
+export function workDetailWidth(width: number, height: number): number {
+  return Math.round(
+    Math.max(672, Math.min(1104, width, (720 * width) / height)),
+  );
+}

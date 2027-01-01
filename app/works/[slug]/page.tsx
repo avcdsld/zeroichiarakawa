@@ -1,7 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 import { Metadata } from 'next';
-import { menuData } from '#/lib/menu-data';
+import { readImageSize } from '#/lib/image-size';
+import { menuData, type Photo } from '#/lib/menu-data';
 import { WorkDetail } from './work-detail';
 
 const works = menuData.find((s) => s.name === 'Works')?.items ?? [];
@@ -23,6 +24,17 @@ function resolveImage(slug: string): string | null {
         fs.existsSync(path.join(process.cwd(), 'public', candidate)),
     ) ?? null
   );
+}
+
+// The main image with its real dimensions, so the page can size it and reserve
+// its space. 4:3 when the header cannot be read.
+function resolvePhoto(slug: string): Photo | null {
+  const src = resolveImage(slug);
+  if (!src) {
+    return null;
+  }
+  const size = readImageSize(path.join(process.cwd(), 'public', src));
+  return { src, ...(size ?? { width: 800, height: 600 }) };
 }
 
 export function generateStaticParams() {
@@ -67,5 +79,5 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function Page({ params }: Params) {
   const { slug } = await params;
-  return <WorkDetail slug={slug} image={resolveImage(slug)} />;
+  return <WorkDetail slug={slug} image={resolvePhoto(slug)} />;
 }
