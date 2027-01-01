@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   // ホーム画面に置くと、ここから先が一つのアプリとして開く。
   manifest: '/log.webmanifest',
-  appleWebApp: { title: '記録', statusBarStyle: 'black' },
+  appleWebApp: { title: 'log', statusBarStyle: 'black' },
   icons: { icon: '/icon.png', apple: '/images/log-180.png' },
 };
 export const viewport: Viewport = { themeColor: '#0a0a0b' };

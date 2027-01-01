@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="name">記録</string>
+    <string name="name">log</string>
     <string name="site" translatable="false">https://zeroichiarakawa.com</string>
     <color name="paper">#FAFAFA</color>
     <color name="night">#0A0A0B</color>
