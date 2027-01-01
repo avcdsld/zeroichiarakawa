@@ -203,7 +203,19 @@ export function Editor({ post }: { post?: Post }) {
             ? '直して公開'
             : '公開する'}
         </button>
-        {!post?.published_at && (
+        {post?.published_at ? (
+          <button
+            type="button"
+            disabled={Boolean(busy)}
+            onClick={async () => {
+              if (await act('unpublish', () => unpublish(post.id)))
+                router.refresh();
+            }}
+            className={button}
+          >
+            {busy === 'unpublish' ? '戻しています' : '下書きに戻す'}
+          </button>
+        ) : (
           <button
             type="button"
             disabled={Boolean(busy)}
@@ -229,20 +241,6 @@ export function Editor({ post }: { post?: Post }) {
       </div>
       <Problem text={error || unread} />
       <Recent chosen={photos.map((p) => p.key)} onToggle={toggle} />
-
-      {post?.published_at && (
-        <button
-          type="button"
-          disabled={Boolean(busy)}
-          onClick={async () => {
-            if (await act('unpublish', () => unpublish(post.id)))
-              router.refresh();
-          }}
-          className="mt-8 text-xs text-gray-400 hover:opacity-50"
-        >
-          公開をやめて下書きに戻す
-        </button>
-      )}
 
       {post && !post.published_at && !post.dropped_at && (
         <div className="mt-10 flex gap-3">
