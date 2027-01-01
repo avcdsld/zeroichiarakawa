@@ -22,12 +22,21 @@ async function keys() {
   return (await read())[0];
 }
 
-/** 朝の下書きを知らせる文面。 */
-export const announce = (post: Post): Notice => ({
-  title: post.body || '今日の下書き',
-  body: post.code,
-  url: `/log/write/${post.id}`,
-});
+/** 朝の下書きを知らせる文面。一つならその下書きを、二つなら下書きの一覧を開く。 */
+export const announce = (posts: Post[]): Notice =>
+  posts.length === 1
+    ? {
+        title: posts[0].body || '今日の下書き',
+        body: posts[0].code,
+        url: `/log/write/${posts[0].id}`,
+      }
+    : {
+        title: `今日の下書き ${posts.length}`,
+        body: posts
+          .map((p) => [p.body, p.code].filter(Boolean).join('\n'))
+          .join('\n\n'),
+        url: '/log/write#drafts',
+      };
 
 export const publicKey = async () => (await keys()).public;
 

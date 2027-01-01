@@ -1,27 +1,35 @@
 import { isCron } from '#/lib/auth';
-import { find } from '#/lib/db';
-import { generated, generate, today } from '#/lib/poet';
+import { KINDS, type Kind } from '#/lib/kind';
+import { generate, morning } from '#/lib/poet';
 import { announce, notify } from '#/lib/push';
+import { seen } from '#/lib/seen';
 
 export const maxDuration = 300;
 
-// 毎朝 vercel.json の cron から呼ばれ、下書きを一篇だけ置いて知らせる。公開はしない。
+// 毎朝 vercel.json の cron から呼ばれ、下書きを置いて知らせる。公開はしない。
+// つぶやきは写真から書くので、写真が届いていない朝はコード詩だけになる。
 export async function GET(request: Request) {
   if (!isCron(request)) return new Response(null, { status: 401 });
-  const day = today();
-  if ((await generated()).some((p) => p.made.auto && p.made.day === day))
-    return Response.json({ skipped: day });
-  try {
-    const id = await generate('', true);
-    const post = await find(String(id));
-    if (post) await notify(announce(post));
-    return Response.json({ id });
-  } catch (e) {
-    await notify({
-      title: '今日の下書きはできませんでした',
-      body: e instanceof Error ? e.message : String(e),
-      url: '/log/write',
-    });
-    throw e;
-  }
+  if ((await morning()).length) return Response.json({ skipped: true });
+  const kinds: Kind[] = (await seen()).length ? ['poem', 'note'] : ['poem'];
+  const failed: string[] = [];
+  await Promise.all(
+    kinds.map((kind) =>
+      generate(kind, '', true).catch(async (e) => {
+        console.error(e);
+        failed.push(kind);
+        await notify({
+          title: `今日の${KINDS[kind]}はできませんでした`,
+          body: e instanceof Error ? e.message : String(e),
+          url: '/log/write',
+        });
+      }),
+    ),
+  );
+  const posts = await morning();
+  if (posts.length) await notify(announce(posts));
+  return Response.json(
+    { ids: posts.map((p) => p.id), failed },
+    { status: failed.length ? 500 : 200 },
+  );
 }

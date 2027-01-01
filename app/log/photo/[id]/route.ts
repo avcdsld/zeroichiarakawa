@@ -10,7 +10,7 @@ export async function GET(
   const [photo] =
     sql && /^\d{1,9}$/.test(id)
       ? await sql<{ bytes: Buffer; open: boolean }[]>`
-          select bytes, published_at is not null as open
+          select bytes, shown and published_at is not null as open
           from photo join post on post.id = post_id where photo.id = ${id}`
       : [];
   if (!photo || !(photo.open || (await isOwner())))

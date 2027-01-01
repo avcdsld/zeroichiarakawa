@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { assertOwner, enter } from '#/lib/auth';
 import { codeImage } from '#/lib/code-image';
 import { db } from '#/lib/db';
+import { asKind, type Kind } from '#/lib/kind';
 import { asLook } from '#/lib/looks';
 import * as poet from '#/lib/poet';
 import { send, type Device } from '#/lib/push';
@@ -62,12 +63,14 @@ export async function save(form: FormData): Promise<Result<number>> {
             insert into post ${tx(row)} returning id`;
       if (!post) throw new Error('この下書きは見つかりません');
       await tx`delete from photo where post_id = ${post.id}
-        and not (id = any(${keep}::int[]))`;
+        and shown and not (id = any(${keep}::int[]))`;
       for (const bytes of photos)
         await tx`insert into photo (post_id, bytes) values (${post.id}, ${bytes})`;
-      if (form.get('publish'))
+      if (form.get('publish')) {
         await tx`update post set published_at = coalesce(published_at, now()),
           dropped_at = null where id = ${post.id}`;
+        await tx`delete from photo where post_id = ${post.id} and not shown`;
+      }
       return post.id;
     });
     revalidatePath('/log', 'layout');
@@ -87,13 +90,15 @@ export async function drop(id: number, note: string) {
   return owned(async (sql) => {
     await sql`update post set dropped_at = now(), note = ${note.trim()}
       where id = ${id} and made is not null and published_at is null`;
+    await sql`delete from photo using post
+      where post_id = post.id and post.id = ${id} and dropped_at is not null`;
     await sql`delete from post
       where id = ${id} and made is null and published_at is null`;
     revalidatePath('/log', 'layout');
   });
 }
 
-/** 四つの案のうち、別のものに差し替える。 */
+/** 別の案に差し替える。つぶやきなら、添える写真もその案のものに替わる。 */
 export async function pick(id: number, n: number) {
   return owned(async (sql) => {
     await sql`update post set
@@ -103,6 +108,12 @@ export async function pick(id: number, n: number) {
         made = jsonb_set(made, '{pick}', to_jsonb(${n}::int))
       where id = ${id} and published_at is null
         and made->'drafts'->${n}::int is not null`;
+    await sql`update photo
+      set shown = photo.id = (made->'drafts'->${n}::int->>'photo')::int
+      from post where post_id = post.id and post.id = ${id}
+        and published_at is null and made->>'kind' = 'note'
+        and photo.id in (select (d->>'photo')::int
+          from jsonb_array_elements(made->'drafts') d)`;
     revalidatePath('/log', 'layout');
   });
 }
@@ -114,24 +125,33 @@ export async function preview(code: string, look: string) {
   });
 }
 
-export async function generate(seed: string) {
+export async function generate(kind: Kind, seed: string) {
   return owned(async () => {
-    const id = await poet.generate(seed.trim());
+    const id = await poet.generate(asKind(kind), seed.trim());
     revalidatePath('/log', 'layout');
     return id;
   });
 }
 
-export async function savePrompt(textOfPrompt: string) {
+/** 届いた写真のうち、材料にしたくないものを消す。 */
+export async function forget(key: string) {
+  return owned(async (sql) => {
+    await sql`delete from seen where key = ${key}`;
+    revalidatePath('/log/write');
+  });
+}
+
+export async function savePrompt(kind: Kind, textOfPrompt: string) {
   return owned(async (sql) => {
     if (!textOfPrompt.trim()) throw new Error('プロンプトが空です');
-    await sql`insert into prompt (text) values (${textOfPrompt.trim()})`;
+    await sql`insert into prompt (kind, text)
+      values (${asKind(kind)}, ${textOfPrompt.trim()})`;
     revalidatePath('/log/write', 'layout');
   });
 }
 
-export async function revisePrompt(textOfPrompt: string) {
-  return owned(() => poet.revise(textOfPrompt));
+export async function revisePrompt(kind: Kind, textOfPrompt: string) {
+  return owned(() => poet.revise(asKind(kind), textOfPrompt));
 }
 
 /** 通知の宛先を覚える。hello なら、届くかどうかをその場で一度送って確かめる。 */

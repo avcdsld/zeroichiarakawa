@@ -2,10 +2,17 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import type { Kind } from '#/lib/kind';
 import { revisePrompt, savePrompt } from '../actions';
 import { button, field, Problem, useAct } from '../ui';
 
-export function PromptEditor({ text: saved }: { text: string }) {
+export function PromptEditor({
+  kind,
+  text: saved,
+}: {
+  kind: Kind;
+  text: string;
+}) {
   const router = useRouter();
   const { busy, error, act } = useAct();
   const [text, setText] = useState(saved);
@@ -25,7 +32,8 @@ export function PromptEditor({ text: saved }: { text: string }) {
           type="button"
           disabled={Boolean(busy) || text.trim() === saved.trim()}
           onClick={async () => {
-            if (await act('save', () => savePrompt(text))) router.refresh();
+            if (await act('save', () => savePrompt(kind, text)))
+              router.refresh();
           }}
           className={button}
         >
@@ -35,7 +43,7 @@ export function PromptEditor({ text: saved }: { text: string }) {
           type="button"
           disabled={Boolean(busy)}
           onClick={async () => {
-            const done = await act('revise', () => revisePrompt(text));
+            const done = await act('revise', () => revisePrompt(kind, text));
             if (!done) return;
             setText(done.ok.prompt);
             setWhy(done.ok.why);

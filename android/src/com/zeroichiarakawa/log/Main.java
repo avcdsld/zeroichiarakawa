@@ -42,6 +42,8 @@ public class Main extends Activity {
         view.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest request) {
+                // 一覧を求めてくるのは、ログインして書く画面が開いたとき。材料の写真もここで送る。
+                if (request.getUrl().toString().equals(site + "/log/phone/photos")) send();
                 return Photos.answer(Main.this, site, request.getUrl());
             }
 
@@ -123,6 +125,12 @@ public class Main extends Activity {
     @Override
     public void onRequestPermissionsResult(int code, String[] names, int[] results) {
         tellPage();
+    }
+
+    private void send() {
+        new Thread(() -> {
+            if (Morning.send(this) > 0) runOnUiThread(this::tellPage);
+        }).start();
     }
 
     /** 戻ってきたことをページに伝える。撮ったばかりの写真がここで並ぶ。 */

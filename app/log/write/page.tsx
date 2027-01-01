@@ -1,6 +1,7 @@
 import { isOwner } from '#/lib/auth';
 import { drafts } from '#/lib/db';
 import { publicKey } from '#/lib/push';
+import { seen } from '#/lib/seen';
 import { FadeLink } from '#/ui/fade-link';
 import { codeSrc, formatDay } from '#/ui/log-post';
 import { Editor } from './editor';
@@ -10,17 +11,17 @@ import { Phone } from './phone';
 export default async function Page() {
   // layout の確認は表示のためのもの。中身を読む側でも必ず確かめる。
   if (!(await isOwner())) return null;
-  const posts = await drafts();
+  const [posts, arrived] = await Promise.all([drafts(), seen()]);
   return (
     <>
       <Editor />
 
       <section className="mt-24">
-        <h2 className="mb-6 text-sm text-gray-400">コード詩</h2>
-        <Generate />
+        <h2 className="mb-6 text-sm text-gray-400">下書きをつくる</h2>
+        <Generate photos={arrived.map((s) => s.key)} />
       </section>
 
-      <section className="mt-24">
+      <section id="drafts" className="mt-24 scroll-mt-8">
         <h2 className="mb-6 text-sm text-gray-400">下書き {posts.length}</h2>
         <ul className="space-y-10">
           {posts.map((p) => (
@@ -34,9 +35,9 @@ export default async function Page() {
                     {p.body}
                   </p>
                 )}
-                {p.code && (
+                {(p.code || p.photos.length > 0) && (
                   <img
-                    src={codeSrc(p)}
+                    src={p.code ? codeSrc(p) : `/log/photo/${p.photos[0]}`}
                     alt={p.code}
                     loading="lazy"
                     className="mb-3 max-h-80 max-w-full rounded-lg"

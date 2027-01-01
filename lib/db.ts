@@ -1,13 +1,16 @@
 import postgres from 'postgres';
+import type { Kind } from './kind';
 
 // 下書きと公開済みは同じ行で、published_at があるかどうかだけが違う。
 // 捨てた行は消さずに残す。次の生成に「何を、なぜ捨てたか」を渡すため。
+// photo.shown が false のものは、案のもとになっただけの写真で、公開しない。
 const SCHEMA = `
 create table if not exists prompt (
   id         integer generated always as identity primary key,
   text       text not null,
   created_at timestamptz not null default now()
 );
+alter table prompt add column if not exists kind text not null default 'poem';
 create table if not exists post (
   id           integer generated always as identity primary key,
   body         text not null default '',
@@ -26,6 +29,12 @@ create table if not exists photo (
   post_id integer not null references post on delete cascade,
   bytes   bytea not null
 );
+alter table photo add column if not exists shown boolean not null default true;
+create table if not exists seen (
+  key      text primary key,
+  taken_at timestamptz not null,
+  bytes    bytea not null
+);
 create table if not exists device (
   endpoint text primary key,
   device   jsonb not null
@@ -37,16 +46,19 @@ create table if not exists push_key (
 );
 `;
 
+// つぶやきでは title が本文になり、lang、code、rule は空になる。
 export type Draft = {
   title: string;
   lang: string;
   code: string;
   rule: string;
   fact: string;
+  photo?: number; // もとにした写真（photo.id）。写真から離れた案にはない
 };
 
 // 生成された下書きの来歴。何を渡し、何が返り、どれを選んだかをすべて残す。
 export type Made = {
+  kind?: Kind; // つぶやきを始める前の行にはない。どれもコード詩
   model: string;
   prompt: number;
   day: string;
@@ -91,7 +103,7 @@ export async function db(): Promise<Sql | null> {
 
 const withPhotos = (sql: Sql) => sql`
   select post.*, coalesce(
-    (select json_agg(photo.id order by photo.id) from photo where post_id = post.id), '[]'
+    (select json_agg(photo.id order by photo.id) from photo where post_id = post.id and shown), '[]'
   ) as photos from post`;
 
 export const PAGE = 30;

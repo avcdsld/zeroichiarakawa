@@ -17,17 +17,22 @@ import android.os.FileUtils;
 import android.util.Log;
 import android.webkit.CookieManager;
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.List;
 import org.json.JSONObject;
 
 /**
- * 一時間おきにサイトへ「知らせることはあるか」と尋ね、前と違う答えなら通知を出す。
+ * 一時間おきに、撮った写真を下書きの材料としてサイトへ送る。
+ * それから「知らせることはあるか」と尋ね、前と違う答えなら通知を出す。
  * 何をいつ知らせるかは、サイトの /log/write/notice が決める。
  */
 public class Morning extends JobService {
     private static final long HOUR = 60 * 60 * 1000;
+    private static final int ONCE = 12;
 
     static void schedule(Context context) {
         JobScheduler jobs = context.getSystemService(JobScheduler.class);
@@ -47,6 +52,7 @@ public class Morning extends JobService {
     @Override
     public boolean onStartJob(JobParameters job) {
         new Thread(() -> {
+            send(this);
             check(this);
             jobFinished(job, false);
         }).start();
@@ -62,17 +68,66 @@ public class Morning extends JobService {
         return context.getSharedPreferences("morning", MODE_PRIVATE);
     }
 
-    private static synchronized void check(Context context) {
+    /** サイトへの接続。ページでのログインをそのまま使う。合言葉は、この端末のどこにも別に置かない。 */
+    private static HttpURLConnection connect(Context context, String path) throws IOException {
         String site = context.getString(R.string.site);
-        // ページでのログインをそのまま使う。合言葉は、この端末のどこにも別に置かない。
+        HttpURLConnection http = (HttpURLConnection) new URL(site + path).openConnection();
+        http.setConnectTimeout(15_000);
+        http.setReadTimeout(30_000);
+        http.setInstanceFollowRedirects(false);
         String cookie = CookieManager.getInstance().getCookie(site);
-        if (cookie == null) return;
+        if (cookie != null) http.setRequestProperty("Cookie", cookie);
+        return http;
+    }
+
+    /**
+     * まだ送っていない写真を、下書きの材料として送る。送れた枚数を返す。
+     * 一度にたくさん撮ったときは、その中から散らばるように選ぶ。
+     */
+    static synchronized int send(Context context) {
+        long sent = memory(context).getLong("sent", 0);
+        List<long[]> photos = Photos.recent(context);
+        photos.removeIf(p -> p[0] <= sent);
+        photos.sort((a, b) -> Long.compare(a[0], b[0]));
+        int count = 0;
         try {
-            HttpURLConnection http = (HttpURLConnection) new URL(site + "/log/write/notice").openConnection();
-            http.setConnectTimeout(15_000);
-            http.setReadTimeout(30_000);
-            http.setInstanceFollowRedirects(false);
-            http.setRequestProperty("Cookie", cookie);
+            int n = Math.min(ONCE, photos.size());
+            for (int i = 1; i <= n; i++) {
+                long[] p = photos.get(i * photos.size() / n - 1);
+                if (post(context, p[0], p[1])) count++;
+                memory(context).edit().putLong("sent", p[0]).apply();
+            }
+        } catch (IOException e) {
+            // 圏外やログイン前など。次のときに、ここから続ける。
+            Log.w("Morning", e);
+        }
+        return count;
+    }
+
+    /** 開けない写真と、サイトが受け取れない写真は、飛ばして false を返す。届かなかったときは例外にする。 */
+    private static boolean post(Context context, long id, long taken) throws IOException {
+        byte[] jpeg;
+        try {
+            jpeg = Photos.read(context, String.valueOf(id));
+        } catch (IOException | RuntimeException e) {
+            Log.w("Morning", "photo " + id, e);
+            return false;
+        }
+        HttpURLConnection http = connect(context, "/log/write/seen?id=" + id + "&taken=" + taken);
+        http.setDoOutput(true);
+        http.setRequestProperty("Content-Type", "image/jpeg");
+        http.setFixedLengthStreamingMode(jpeg.length);
+        try (OutputStream out = http.getOutputStream()) {
+            out.write(jpeg);
+        }
+        int code = http.getResponseCode();
+        if (code != 204 && code != 400) throw new IOException("seen " + code);
+        return code == 204;
+    }
+
+    private static synchronized void check(Context context) {
+        try {
+            HttpURLConnection http = connect(context, "/log/write/notice");
             if (http.getResponseCode() != 200) return;
             ByteArrayOutputStream body = new ByteArrayOutputStream();
             try (InputStream in = http.getInputStream()) {
@@ -81,7 +136,7 @@ public class Morning extends JobService {
             JSONObject notice = new JSONObject(body.toString("UTF-8"));
             String key = notice.getString("key");
             if (key.equals(memory(context).getString("key", null))) return;
-            if (notice.has("title")) show(context, site, notice);
+            if (notice.has("title")) show(context, notice);
             memory(context).edit().putString("key", key).apply();
         } catch (Exception e) {
             // 圏外など。次の一時間後にもう一度尋ねる。
@@ -89,12 +144,12 @@ public class Morning extends JobService {
         }
     }
 
-    private static void show(Context context, String site, JSONObject notice) throws Exception {
+    private static void show(Context context, JSONObject notice) throws Exception {
         NotificationManager manager = context.getSystemService(NotificationManager.class);
         manager.createNotificationChannel(
                 new NotificationChannel("morning", "朝の下書き", NotificationManager.IMPORTANCE_DEFAULT));
         Intent open = new Intent(context, Main.class)
-                .setData(Uri.parse(site + notice.getString("url")));
+                .setData(Uri.parse(context.getString(R.string.site) + notice.getString("url")));
         String text = notice.getString("body");
         manager.notify(1, new Notification.Builder(context, "morning")
                 .setSmallIcon(R.drawable.notice)
