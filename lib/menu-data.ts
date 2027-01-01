@@ -8,6 +8,13 @@ export type Photo = {
   captionJa?: string;
 };
 
+// A link at the foot of a work's page, named for what is on the other side.
+export type WorkLink = {
+  url: string;
+  label: string;
+  labelJa: string;
+};
+
 export type Item = {
   name: string;
   nameJa?: string;
@@ -15,6 +22,7 @@ export type Item = {
   description?: string;
   descriptionJa?: string;
   externalUrls?: string[];
+  links?: WorkLink[];
   image?: string;
   photos?: Photo[];
   year?: string;
@@ -40,12 +48,32 @@ export const menuData: Section[] = [
         photos: [
           { src: '/images/assumevalid-2.jpg', width: 1600, height: 1200 },
         ],
-        externalUrls: [
-          'https://two.neort.io/artworks/assumevalid',
-          'https://assumevalid.org',
-          'https://read.assumevalid.org/',
-          'https://github.com/avcdsld/assumevalid',
-          'https://x.com/hasaqui/status/2110790120299520077',
+        links: [
+          {
+            url: 'https://assumevalid.org',
+            label: 'Work site',
+            labelJa: '作品サイト',
+          },
+          {
+            url: 'https://read.assumevalid.org/',
+            label: 'Read the stories (in Japanese)',
+            labelJa: '短編集を読む',
+          },
+          {
+            url: 'https://github.com/avcdsld/assumevalid',
+            label: 'Source code',
+            labelJa: 'ソースコード',
+          },
+          {
+            url: 'https://two.neort.io/artworks/assumevalid',
+            label: 'Artwork page at NEORT++',
+            labelJa: 'NEORT++ の作品ページ',
+          },
+          {
+            url: 'https://x.com/hasaqui/status/2110790120299520077',
+            label: 'Exhibition review by Hasaqui Yamanobe (in Japanese)',
+            labelJa: '展評：山之辺ハサクィ「破壊の輪郭」',
+          },
         ],
         year: '2026',
       },
@@ -57,11 +85,27 @@ export const menuData: Section[] = [
         descriptionJa:
           '《upgradeTo(Leviathan)》は、Ethereum上の100個のアップグレード可能なスマートコントラクトと、ひとつのERC-721トークンで構成される。コントラクトはそれぞれ「市民」と名づけられ、固有のデータを持つ。市民は自分のデータから30個の点を描き、100人の点が重なって、画面に星空のような風景をつくる。\n\n`upgradeTo()` は、アドレスとデータをそのままに、実装コードだけを差し替える関数である。脆弱性の修正や規制への対応などに使われる。この作品では、市民ごとに定められた時刻を過ぎると、誰でもその市民の `execute()` を呼び出せる。市民は別の実装コードへ切り替わり、呼び出した者は市民が保有していたETHを報酬として受け取る。\n\n市民が持つデータは、切り替わりの前後で変わらない。前のコードはそれを星として読み、後のコードは同じデータを、ホッブズ『リヴァイアサン』の口絵に拠る身体の断片として読む。100人のデータには、はじめから星空とリヴァイアサンの両方が含まれている。\n\n切り替わり先のコードには、ブラックリスト、資産の凍結、本人確認、徴税など、既存のステーブルコインやプロトコルから取った機能がひとつずつ書かれている。切り替わった市民の実装をさらに差し替えられるのは、トークンの所有者だけである。その権限は、移行が進むほど広がっていく。\n\nEthereumとその上のアプリケーションは、社会で使われるにつれて改修を重ねてきた。ひとつひとつの変更は、分権性を損なうものとも、必要な折衷とも読める。移行が重なった総体が怪物のようなものになっているのかどうかは、ひとつの移行を見ているだけではわからない。',
         image: '/images/leviathan.png',
-        externalUrls: [
-          'https://two.neort.io/artworks/upgrade_to',
-          'https://zeroichiarakawa.com/leviathan',
-          'https://github.com/avcdsld/upgrade-to-leviathan',
-          'https://x.com/hasaqui/status/2110790120299520077',
+        links: [
+          {
+            url: 'https://zeroichiarakawa.com/leviathan',
+            label: 'View the work',
+            labelJa: '作品を見る',
+          },
+          {
+            url: 'https://github.com/avcdsld/upgrade-to-leviathan',
+            label: 'Source code',
+            labelJa: 'ソースコード',
+          },
+          {
+            url: 'https://two.neort.io/artworks/upgrade_to',
+            label: 'Artwork page at NEORT++',
+            labelJa: 'NEORT++ の作品ページ',
+          },
+          {
+            url: 'https://x.com/hasaqui/status/2110790120299520077',
+            label: 'Exhibition review by Hasaqui Yamanobe (in Japanese)',
+            labelJa: '展評：山之辺ハサクィ「破壊の輪郭」',
+          },
         ],
         year: '2026',
       },
@@ -74,9 +118,17 @@ export const menuData: Section[] = [
         descriptionJa:
           '「Executed Poetry for JavaScript」は、実行される七篇のコード詩のシリーズである。各詩は単一の自己完結した HTML ファイルとして、Ethereum 上に完全にオンチェーンのトークンとして保存される。オリジナルはそこにしか存在しない。コピーがブラウザで開かれると、詩は読者の機械の上で実行される。\n\n各詩は、平易な言葉の短いタイトルと、数行のコードを組み合わせる。タイトルは人間的な事柄を語る——自分を知ること、大丈夫であること、誰かを思い出すこと、約束をすること。コンピュータはそのタイトルを言葉どおりに受け取り、実行する。詩は、語られたことと為されたことの隔たりに立ち現れる。\n\nコードが実行されるたび、その実行の証言として署名が表示される。実行環境は自らの particulars から鍵ペアを導出し、実行の瞬間と文脈に署名する。証言は残る。それが指し示した出来事は、もう返らない。\n\nこれは、かつて物理的なデバイスの中でコード詩として走ったシリーズ「Executed Poetry」の、オンライン／オンチェーン版である。\n\nKate Vass Galerie がキュレーションする展覧会「EMERGENCE」にて発表。',
         image: '/images/executed-poetry-js.jpg',
-        externalUrls: [
-          'https://executed-poetry-js.poesy.run',
-          '/works/executed-poetry-js-lounge',
+        links: [
+          {
+            url: 'https://executed-poetry-js.poesy.run',
+            label: 'Run the poems',
+            labelJa: '詩を実行する',
+          },
+          {
+            url: '/works/executed-poetry-js-lounge',
+            label: 'Presentation page for EMERGENCE',
+            labelJa: 'EMERGENCE の展示ページ',
+          },
         ],
         year: '2026',
       },
@@ -101,7 +153,13 @@ export const menuData: Section[] = [
           'Apollinaire arranged natural language as visual form in his collection Calligrammes (1918). This work is a concrete poem that replaces the material with EVM (Ethereum Virtual Machine) opcodes. Each word corresponds to an execution defined by the specification. The instructions that well up from reproducible ground pile up, shatter, and spread to both sides in symmetry. The end of execution always hints at its own presence.\n\nPresented in the Kotoruru Indépendant Exhibition, an unjuried, free-of-charge, open-submission exhibition organized by Hasaqui, held as an online PDF publication.',
         descriptionJa:
           'アポリネールは詩集『カリグラム』（1918）にて、自然言語を視覚形式として配置した。本作はその素材を EVM（Ethereum Virtual Machine）のオペコードに置換した具体詩である。各語には、仕様によって定められた実行が対応する。複製可能な地盤から湧き上がった命令群は、積み上がり、砕け、両脇に広がり対称をなす。実行の終焉は、常にその存在を仄めかしている。\n\nhasaqui 主催の「言ルル アンデパンダン展」に出展。無審査・無償・自由出品のアンデパンダン展で、オンラインPDF誌面を会場として開催された。',
-        externalUrls: ['https://x.com/hasaqui/status/2060300998443446632'],
+        links: [
+          {
+            url: 'https://x.com/hasaqui/status/2060300998443446632',
+            label: 'Kotoruru Indépendant Exhibition (PDF)',
+            labelJa: '言ルル アンデパンダン展（PDF）',
+          },
+        ],
         year: '2026',
       },
       {
@@ -112,7 +170,13 @@ export const menuData: Section[] = [
         descriptionJa:
           'これらはメインネットで承認された Bitcoin トランザクションである。同時に HTML、PDF、ZIP ファイルでもある。変換も抽出も不要。バイト列はそのまま同じである。\n\nこの作品は受動的に鑑賞することができない。この作品に出会うことは、それを検証することである——バイト列を調べ、同じシーケンスが有効なトランザクションであると同時に有効なファイルであることを確認すること。詩的な瞬間はファイルを開くことにあるのではない。確認という行為そのものにある。',
         image: '/images/no-extension.gif',
-        externalUrls: ['https://no-extension.poesy.run'],
+        links: [
+          {
+            url: 'https://no-extension.poesy.run',
+            label: 'Work site',
+            labelJa: '作品サイト',
+          },
+        ],
         year: '2026',
       },
       {
@@ -122,10 +186,22 @@ export const menuData: Section[] = [
           '"Still Alive, Or Not" was made for The Latency Ledger, an analog mail-art relay initiated by Æther Cavendish that links twelve artists across five continents, with the Tezos blockchain as its witness.\n\nThe work exists in three simultaneous forms: a poem handwritten in ink on paper, the same poem rendered on an ePaper display, and the same poem deployed on Tezos as a smart contract. The code is valid Michelson, and its comments form an English poem.\n```\nparameter string /* from the living */ ;\nstorage (pair timestamp string)/* remains */ ;\ncode { CAR/*ved into the word */ ;\n       NOW /* is not mine */ ;\n       PAIR/*ed with time */ ;\n       NIL operation /* changes nothing */ ;\n       PAIR }/* or not. */\n```\nAnyone can call the contract with a string. The words are stored with the block\'s consensus time, and the previous record is overwritten. Your message becomes what remains. Its first inscription reads "still alive."\n```\noctez-client transfer 0 from <your_wallet> to KT1DTdeD27wygvkjBCqEi1K5gVLKYXeE3VRh \\\n    --arg \'"your message"\' --burn-cap 0.1\n```\nThe paper may decay. The ePaper will ghost. The chain depends on its protocol. Which survives longest is indeterminate.\n\nI rewrote the poem on paper again and again until my hand ached, then sent the letter and the ePaper piece by post from Japan to the Postmaster\'s Desk in Oakland, California.\n\nOn Kawara proved his existence with telegrams reading "I AM STILL ALIVE." Today a block timestamp proves existence more precisely than any handwriting; the person who receives the letter has no way to verify that the hand was mine. Writing by hand should be the more human act, yet even that is now doubtful. Two weeks after the package left the post office, the contract\'s storage changed: "Still Alive in the Californian sunlight. The hand tires, the ledger remains." The mail had arrived, and its arrival wrote itself back into the ledger.',
         descriptionJa:
           "「Still Alive, Or Not」は、Æther Cavendish の主宰する「The Latency Ledger」のために制作した作品である。The Latency Ledger は、五大陸の12人のアーティストをつなぐアナログなメールアート・リレーであり、Tezos ブロックチェーンをその証人とするプロジェクトである。\n\nこの作品は、同時に存在する三つの形態を持つ。インクで紙に手書きされた詩。同じ詩を表示する電子ペーパー。そして同じ詩を Tezos 上にスマートコントラクトとしてデプロイしたもの。コードは有効な Michelson 言語であり、そのコメントが英語の詩を形づくる。\n```\nparameter string /* from the living */ ;\nstorage (pair timestamp string)/* remains */ ;\ncode { CAR/*ved into the word */ ;\n       NOW /* is not mine */ ;\n       PAIR/*ed with time */ ;\n       NIL operation /* changes nothing */ ;\n       PAIR }/* or not. */\n```\nこのコントラクトは誰でも文字列を送って呼び出すことができる。言葉はブロックの合意時刻とともに保存され、前の記録は上書きされる。あなたのメッセージが「残るもの」になる。最初の記録は「still alive」。\n```\noctez-client transfer 0 from <your_wallet> to KT1DTdeD27wygvkjBCqEi1K5gVLKYXeE3VRh \\\n    --arg '\"your message\"' --burn-cap 0.1\n```\n紙は朽ちるかもしれない。電子ペーパーにはゴーストが残る。チェーンはプロトコルに依存する。どれが最も長く生き残るかは、決定不能である。\n\n手書きの詩は納得のいくまで何度も書き直し、手が痛くなった。その手紙と電子ペーパーを、日本の郵便局からカリフォルニア州オークランドの「Postmaster's Desk」へ郵送した。\n\n河原温は「I AM STILL ALIVE」という電報で生存を証明した。いまやブロックのタイムスタンプはどんな筆跡よりも正確に存在を証明する。受け取った人には、この筆跡が私のものだと確かめようがないのだから。手で書くほうがよほど人間的なはずなのに、いまの時代はそれすらも疑わしい。郵便物が郵便局を発って二週間後、コントラクトのストレージが書き換わった。「Still Alive in the Californian sunlight. The hand tires, the ledger remains.」郵便は届き、その到着は台帳に書き戻されたのだった。",
-        externalUrls: [
-          'https://aethercavendish.substack.com/p/the-latency-ledger-part-i',
-          'https://tzkt.io/KT1DTdeD27wygvkjBCqEi1K5gVLKYXeE3VRh',
-          'https://x.com/search?q=%23LatencyLedger&src=typed_query&f=live',
+        links: [
+          {
+            url: 'https://aethercavendish.substack.com/p/the-latency-ledger-part-i',
+            label: 'Article: The Latency Ledger, Part I',
+            labelJa: '記事：The Latency Ledger, Part I',
+          },
+          {
+            url: 'https://tzkt.io/KT1DTdeD27wygvkjBCqEi1K5gVLKYXeE3VRh',
+            label: 'Contract on Tezos',
+            labelJa: 'Tezos 上のコントラクト',
+          },
+          {
+            url: 'https://x.com/search?q=%23LatencyLedger&src=typed_query&f=live',
+            label: 'Posts tagged #LatencyLedger',
+            labelJa: '#LatencyLedger の投稿',
+          },
         ],
         year: '2026',
       },
@@ -137,7 +213,13 @@ export const menuData: Section[] = [
         descriptionJa:
           '「CodeTEI」は、実行可能な詩を引用し解釈するための技術仕様であり、それ自体が一篇の詩として成立している。\n学術文書の国際標準であるTEI（Text Encoding Initiative）を拡張し、コード詩の実行・引用・多層的解釈を構造化するXMLスキーマを定義している。詩の各行は `codetei://sha3-256-<digest>#<lineID>` という形式の永続的識別子を持ち、正確な引用を可能にする。人間、AI、システムによる注釈は階層なく記録され、実行ログやエラーメッセージさえも詩の本文に織り込まれる新たな行として扱われる。\n展示では、「Executed Poetry」の詩の一つ「If your heart is empty, borrow love from the universe.」を引用したHTMLと、CodeTEI仕様に従って書かれた同等の情報を含むXMLが並べて展示される。CodeTEIはデジタル時代における詩の保存・引用・解釈のためのプロトコルであり、詩とは何かを探求するメタ詩でもある。',
         image: '/images/code-tei.jpg',
-        externalUrls: ['https://github.com/CodeArtStudies/CodeTEI'],
+        links: [
+          {
+            url: 'https://github.com/CodeArtStudies/CodeTEI',
+            label: 'Specification and source code',
+            labelJa: '仕様とソースコード',
+          },
+        ],
         year: '2025',
       },
       {
@@ -148,7 +230,13 @@ export const menuData: Section[] = [
         descriptionJa:
           'BUGCATは、コードの失敗を通じてその詩学を探求する。開発者がスマートコントラクトを書くとき、彼らは閉じたシステム——書かれた通りに正確に実行される決定論的な機械——を作っていると信じている。しかし言語は、プログラミング言語であっても、常に作者の意図を超えたものを含んでいる。\n各BUGCATは、コードが自らの文法を超越した瞬間の記念碑である。それらは他のスマートコントラクトを記憶するスマートコントラクトであり、コードが自らの意図から逃れた瞬間の生きたアーカイブを形成する。記憶という行為を通じて、技術的な失敗を哲学的なアーティファクトへと変容させる。これは実行可能な詩——Ethereum Virtual Machine上で動作し、ガスを消費し、状態を変更し、価値を移動させるコードである。従来の詩とは異なり、これらの詩句は物質的な帰結を持つ。紙の上ではなく、何千ものノードの合意の中に、強靭に、冗長に記憶されて存在している。',
         image: '/images/bugcat.jpg',
-        externalUrls: ['https://bugcat.org'],
+        links: [
+          {
+            url: 'https://bugcat.org',
+            label: 'Work site',
+            labelJa: '作品サイト',
+          },
+        ],
         year: '2025',
       },
       {
@@ -169,7 +257,13 @@ export const menuData: Section[] = [
             captionJa: '展覧会「計算する詩」NEORT++、東京、2025年',
           },
         ],
-        externalUrls: ['https://executed-poetry.poesy.run'],
+        links: [
+          {
+            url: 'https://executed-poetry.poesy.run',
+            label: 'Work site',
+            labelJa: '作品サイト',
+          },
+        ],
         year: '2025',
       },
       {
@@ -204,7 +298,13 @@ Conceptual in nature yet grounded in the real resource of the world computer, it
 この作品はビジュアルインターフェースを提供しない。代わりに、GitHubリポジトリ、Etherscan上のコードとトランザクション記録、そしてシーケンス図を解釈のガイドとして提供する。
 本質的にはコンセプチュアルでありながら、ワールドコンピュータの実際のリソースに根ざしており、スマートコントラクトの生成と破壊を直接体験できる——これが本作品の決定的な特質だと私は考えている。`,
         image: '/images/contract-domino.jpg',
-        externalUrls: ['https://contract-domino.poesy.run'],
+        links: [
+          {
+            url: 'https://contract-domino.poesy.run',
+            label: 'Work site',
+            labelJa: '作品サイト',
+          },
+        ],
         year: '2025',
       },
       {
@@ -214,12 +314,32 @@ Conceptual in nature yet grounded in the real resource of the world computer, it
           'This work is an attempt to explore a short poem written in JavaScript through the act of testing. Testing is an important process in software development, and various tools have been developed to verify the execution results of code. This work incorporates Mocha, a testing framework for JavaScript, and repeatedly tests the code in the browser. At the heart of the work is a class named "DeepSea." This class has a recursive constructor, and when instantiated, it stores another instance in an internal variable called "mystery." In most cases, that instance is another instance of the same "DeepSea" class, but when diving deep enough, there is a small probability that an instance of an ancient fish will be stored instead. I regard this kind of structure as a unique value inherent to programming languages. Even without visualization, I believe this structure itself can be called generative art. The testing framework provides a means to unravel and share its internal state. It reveals the gap between expectation and reality, reminding us of the historical event that ancient fish are still alive. I hope this work will inspire reflection on the relationship between testing and code-based artworks.',
         descriptionJa:
           'この作品は、JavaScriptで書かれた短い詩を、テストという行為を通じて探求する試みである。テストはソフトウェア開発において重要なプロセスであり、コードの実行結果を検証するために様々なツールが開発されている。この作品ではJavaScript用のテストフレームワークMochaを組み込み、ブラウザ上でコードのテストを繰り返し行う。作品の中心には「DeepSea」と名付けたクラスがある。このクラスは再帰的なコンストラクタを持ち、インスタンス化されると内部変数「mystery」に別のインスタンスを格納する。そのインスタンスはほとんどの場合、同じ「DeepSea」クラスのインスタンスであるが、深く深く潜った場合、低い確率で古代魚のインスタンスが格納されることがある。私は、このような構造をプログラミング言語の持つ独自の価値と捉えている。視覚化されていなくとも、この構造そのものがジェネラティブアートと呼べるのではないかと考えている。テストフレームワークは、その内部状態を解き明かし、共有する手段を提供する。これは期待と現実のギャップを明らかにし、古代魚がまだ生きているという歴史的な出来事を思い出させる。この作品が、テストとコード作品の関係について考えるきっかけとなることを願っている。',
-        externalUrls: [
-          'https://github.com/avcdsld/deep_sea',
-          'https://deepsea.poesy.run',
-          'https://www.youtube.com/watch?v=sbUEB13TdcY',
-          'https://generativeart.or.jp/generative-art-award/generative-art-award-winner-2024',
-          'https://electronicbookreview.com/publications/verificational-reading-code-beyond-interpretation/',
+        links: [
+          {
+            url: 'https://deepsea.poesy.run',
+            label: 'Run the work',
+            labelJa: '作品を実行する',
+          },
+          {
+            url: 'https://github.com/avcdsld/deep_sea',
+            label: 'Source code',
+            labelJa: 'ソースコード',
+          },
+          {
+            url: 'https://www.youtube.com/watch?v=sbUEB13TdcY',
+            label: 'Video',
+            labelJa: '映像',
+          },
+          {
+            url: 'https://generativeart.or.jp/generative-art-award/generative-art-award-winner-2024',
+            label: '1st Japan Generative Art Award, winning works',
+            labelJa: '第一回ジェネラティブアート・アワード受賞作品',
+          },
+          {
+            url: 'https://electronicbookreview.com/publications/verificational-reading-code-beyond-interpretation/',
+            label: 'Paper: Verificational Reading',
+            labelJa: '論文：Verificational Reading',
+          },
         ],
         year: '2024',
       },
@@ -230,10 +350,22 @@ Conceptual in nature yet grounded in the real resource of the world computer, it
           "'inside window' is part of the 'Visual Poetry' group show curated by Atelier. This work merges code poetry and generative art. When executed, it searches for all the functions within the browser's 'window' object, selects one, and calls it. The return from this function call reveals words of an error message that lie deep within the code, unveiling an unimaginably vast horizon. This is an introspective piece where generative art reflects upon itself, representing a completely new form of generative poetry.",
         descriptionJa:
           '「inside window」は、Atelierがキュレーションした「Visual Poetry」グループ展の一部として制作された作品である。この作品はコード詩とジェネラティブアートを融合させている。実行されると、ブラウザの「window」オブジェクト内のすべての関数を検索し、その中から一つを選んで呼び出す。その関数呼び出しの戻り値は、コードの奥深くに眠るエラーメッセージの言葉を明らかにし、想像を超えた広大な地平を開示する。これはジェネラティブアートが自らを内省する作品であり、まったく新しい形のジェネラティブポエトリーを表現している。',
-        externalUrls: [
-          'https://web.archive.org/web/20240721103006/https://www.atelierart.io/post/code-as-poetry-a-dialogue-with-ara-on-inside-window',
-          'https://www.youtube.com/watch?v=KOUrPfp-pdE',
-          'https://byod2025.web.app/inside-window/',
+        links: [
+          {
+            url: 'https://byod2025.web.app/inside-window/',
+            label: 'Run the work',
+            labelJa: '作品を実行する',
+          },
+          {
+            url: 'https://www.youtube.com/watch?v=KOUrPfp-pdE',
+            label: 'Video',
+            labelJa: '映像',
+          },
+          {
+            url: 'https://web.archive.org/web/20240721103006/https://www.atelierart.io/post/code-as-poetry-a-dialogue-with-ara-on-inside-window',
+            label: 'Interview: Code as Poetry (archived)',
+            labelJa: 'インタビュー：Code as Poetry（アーカイブ）',
+          },
         ],
         year: '2024',
       },
@@ -245,9 +377,17 @@ Conceptual in nature yet grounded in the real resource of the world computer, it
           'Code poetry refers to poems written in programming code. There are many kinds of code poetry: those meant to be read as text like traditional poems, those that make you read the algorithm, those where the execution result matters, those where the execution process matters, those that are interactive, and so on. In this collection, I introduce dozens of code poems I have created. I wrote explanations with simple diagrams so that readers can understand them without knowledge of specific programming languages. These works can only be expressed through code. Code is a new medium of expression. And code is a lot of fun. I hope this book will help you feel even a little of the fascination and possibilities that code holds.',
         descriptionJa:
           'コード詩とは、プログラムのコードで書かれた詩のことである。コード詩には様々なものがある。⼀般的な詩のように⽂章として読ませるもの、アルゴリズムを読ませるもの、実⾏結果が⼤事なもの、実⾏プロセスが⼤事なもの、インタラクションできるもの、などなど。この詩集では、私がつくった数⼗篇のコード詩を紹介している。特定のプログラミング言語の知識がなくてもわかるように、簡単な図とともに解説を書いた。これらの作品は、コードでないと表現できないものだ。コードは新しい表現媒体である。そして、コードはとても楽しい。この本を通して、コードの持つ⾯⽩さや可能性を少しでも感じてもらえたら幸いである。',
-        externalUrls: [
-          '/works/code-poetry-collection.pdf',
-          'https://techbookfest.org/product/7dDePxSf3JnzJJrrbPvwnC',
+        links: [
+          {
+            url: '/works/code-poetry-collection.pdf',
+            label: 'Read the book (PDF)',
+            labelJa: '本を読む（PDF）',
+          },
+          {
+            url: 'https://techbookfest.org/product/7dDePxSf3JnzJJrrbPvwnC',
+            label: 'Get it at Techbookfest',
+            labelJa: '技術書典で入手する',
+          },
         ],
         year: '2023',
       },
@@ -259,8 +399,12 @@ Conceptual in nature yet grounded in the real resource of the world computer, it
           'The intersection of cryptography and contemporary poetry—that is this poetry collection, "Mnemonic Poetry: Poems from BIP-39 Mnemonics by GPT-4." This is an attempt to fuse technology and art, cryptography and language, to create a new form of literature. In the world of cryptocurrency, BIP-39 mnemonics are collections of words that serve as keys to protect people\'s assets. However, we must not forget that these words also possess poetic elements. Each word has its background, meaning, sound, and rhyme. In this collection, I harnessed the power of GPT-4 to generate poems based on these mnemonics.',
         descriptionJa:
           '暗号技術と現代詩が交差する点、それがこの詩集『暗号現代詩 – GPT-4 によるニーモニックの詩』である。これは、技術とアート、暗号と言葉が融合し、新しい文学の形を創り出す試みである。暗号通貨の世界では、BIP-39ニーモニックは人々の資産を保護する鍵となる言葉の集まりである。しかし、これらの言葉たちも、詩的な要素を持つことを忘れてはならない。それぞれの言葉には背景や意味、響きや韻がある。この詩集では、GPT-4の能力を駆使して、これらのニーモニックをベースに詩を生成した。',
-        externalUrls: [
-          'https://techbookfest.org/product/fSnqiYMuRa8stmuYMXJhS',
+        links: [
+          {
+            url: 'https://techbookfest.org/product/fSnqiYMuRa8stmuYMXJhS',
+            label: 'Get it at Techbookfest',
+            labelJa: '技術書典で入手する',
+          },
         ],
         year: '2023',
       },
@@ -283,7 +427,13 @@ Conceptual in nature yet grounded in the real resource of the world computer, it
             captionJa: 'Proof of X、2023年',
           },
         ],
-        externalUrls: ['https://proofofx.art/2023/works/ara'],
+        links: [
+          {
+            url: 'https://proofofx.art/2023/works/ara',
+            label: 'Artwork page at Proof of X 2023',
+            labelJa: 'Proof of X 2023 の作品ページ',
+          },
+        ],
         year: '2023',
       },
       {
@@ -291,7 +441,13 @@ Conceptual in nature yet grounded in the real resource of the world computer, it
         slug: 'works/replicable',
         description: `This is a special smart contract code that, when executed, replicates a smart contract of the same code as itself. These kinds of programs are known as 'Quines'. This represents one of the earliest Quines written as a smart contract, and is also a work of concrete poetry. Experience a new form of poetry that blends tangible beauty with conceptual elegance.`,
         descriptionJa: `これは、実行されると自分自身と同じコードのスマートコントラクトを複製する特別なスマートコントラクトコードである。この種のプログラムは「クワイン」として知られている。これはスマートコントラクトとして書かれた最初期のクワインの一つであり、同時にコンクリートポエトリー（具体詩）の作品でもある。具象的な美しさと概念的な優雅さを融合させた、新しい形の詩を体験してほしい。`,
-        externalUrls: ['https://x.com/flowverse_/status/1696877694007509466'],
+        links: [
+          {
+            url: 'https://x.com/flowverse_/status/1696877694007509466',
+            label: 'Introduction by Flowverse',
+            labelJa: 'Flowverse による紹介',
+          },
+        ],
         year: '2023',
       },
       {
@@ -299,7 +455,13 @@ Conceptual in nature yet grounded in the real resource of the world computer, it
         slug: 'works/async-to-sync',
         description: `The question that I've been trying to answer is "What does it really mean to create art on the blockchain?". And smart contract art provides the answer. Like the randomness in music and generative art, smart contracts also generate contingencies born out of the blockchain. When retrieving the metadata, 12 messages are randomly selected from the thousands of messages logged in the most oldest smart contract "Terra nullius" and given to the generative art code. This is the people's voices and the chain's unique memories. The onchain cutup changing with each metadata refresh forms the fundamental meaning of the existence of the artwork in the visual expression.`,
         descriptionJa: `私がずっと答えようとしてきた問いは「ブロックチェーン上でアートを作るとは本当は何を意味するのか？」である。そしてスマートコントラクトアートがその答えを提供する。音楽やジェネラティブアートにおけるランダム性のように、スマートコントラクトもまたブロックチェーンから生まれる偶然性を生成する。メタデータを取得する際、最も古いスマートコントラクト「Terra nullius」に記録された数千のメッセージから12のメッセージがランダムに選択され、ジェネラティブアートのコードに渡される。これは人々の声であり、チェーン固有の記憶である。メタデータの更新ごとに変化するオンチェーンのカットアップが、視覚表現における作品の存在の根本的な意味を形成している。`,
-        externalUrls: ['https://cryptorecord.kumaleon.com'],
+        links: [
+          {
+            url: 'https://cryptorecord.kumaleon.com',
+            label: 'Work site',
+            labelJa: '作品サイト',
+          },
+        ],
         year: '2023',
       },
       {
@@ -325,7 +487,13 @@ Conceptual in nature yet grounded in the real resource of the world computer, it
               'Crypto Art Week Asia Tokyo 2022、DMM麻布サテライト、東京',
           },
         ],
-        externalUrls: ['https://lost-language.poesy.run'],
+        links: [
+          {
+            url: 'https://lost-language.poesy.run',
+            label: 'Run the work',
+            labelJa: '作品を実行する',
+          },
+        ],
         year: '2022',
       },
       {
@@ -350,7 +518,13 @@ Conceptual in nature yet grounded in the real resource of the world computer, it
             captionJa: 'Crypto Art Fes 2022、渋谷SPACE EDGE、東京',
           },
         ],
-        externalUrls: ['https://sakutaro.poesy.run'],
+        links: [
+          {
+            url: 'https://sakutaro.poesy.run',
+            label: 'Work site',
+            labelJa: '作品サイト',
+          },
+        ],
         year: '2022',
       },
       {

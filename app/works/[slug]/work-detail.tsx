@@ -9,14 +9,12 @@ import { workDetailWidth } from '#/lib/work-image';
 import { BackLink } from '#/ui/back-link';
 import { FadeLink } from '#/ui/fade-link';
 
-function linkLabel(url: string) {
-  // PDFs hosted on this site (public/) have no hostname to show.
-  if (url.startsWith('/') && url.endsWith('.pdf')) return 'PDF';
-  try {
-    return new URL(url).hostname.replace(/^www\./, '');
-  } catch {
-    return url;
-  }
+// Where a link leads, shown small beside its name. Pages and files of this site
+// need no such notice.
+function linkHost(url: string) {
+  if (url.startsWith('/')) return null;
+  const host = new URL(url).hostname.replace(/^www\./, '');
+  return host === 'zeroichiarakawa.com' ? null : host;
 }
 
 // Centred on the text column and, from md up, wider than it. From xl the corner
@@ -138,23 +136,26 @@ export function WorkDetail({
           />
         )}
 
-        {menuItem.externalUrls && menuItem.externalUrls.length > 0 && (
-          <div className="space-y-3 border-t border-gray-800 pt-8">
-            {menuItem.externalUrls.map((url: string) =>
-              url ? (
+        {menuItem.links && (
+          <ul className="space-y-3 border-t border-gray-800 pt-8">
+            {menuItem.links.map(({ url, label, labelJa }) => (
+              <li key={url}>
                 <a
-                  key={url}
                   href={url}
-                  title={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block text-sm text-gray-400 transition-opacity hover:opacity-50"
+                  className="inline-flex flex-wrap items-baseline gap-x-3 text-sm text-gray-300 transition-opacity hover:opacity-50"
                 >
-                  {linkLabel(url)} ↗
+                  <span>{t(label, labelJa)} ↗</span>
+                  {linkHost(url) && (
+                    <span className="text-xs text-gray-500">
+                      {linkHost(url)}
+                    </span>
+                  )}
                 </a>
-              ) : null,
-            )}
-          </div>
+              </li>
+            ))}
+          </ul>
         )}
 
         {(previous || next) && (
