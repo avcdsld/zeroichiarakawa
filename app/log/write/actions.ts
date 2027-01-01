@@ -7,6 +7,7 @@ import { codeImage } from '#/lib/code-image';
 import { db } from '#/lib/db';
 import { asLook } from '#/lib/looks';
 import * as poet from '#/lib/poet';
+import { send, type Device } from '#/lib/push';
 
 // 失敗は例外にせず値で返す。本番の Next は、例外の文面を画面に渡さない。
 type Result<T> = { ok: T } | { error: string };
@@ -131,4 +132,27 @@ export async function savePrompt(textOfPrompt: string) {
 
 export async function revisePrompt(textOfPrompt: string) {
   return owned(() => poet.revise(textOfPrompt));
+}
+
+/** 通知の宛先を覚える。hello なら、届くかどうかをその場で一度送って確かめる。 */
+export async function addDevice(json: string, hello: boolean) {
+  return owned(async (sql) => {
+    const device = JSON.parse(json) as Device;
+    if (!/^https:/.test(device.endpoint)) throw new Error('宛先が読めません');
+    if (hello)
+      await send(device, {
+        title: '記録',
+        body: '朝の下書きができたら、ここに知らせます。',
+        url: '/log/write',
+      });
+    await sql`insert into device (endpoint, device)
+      values (${device.endpoint}, ${sql.json(device as never)})
+      on conflict (endpoint) do update set device = excluded.device`;
+  });
+}
+
+export async function removeDevice(endpoint: string) {
+  return owned(async (sql) => {
+    await sql`delete from device where endpoint = ${endpoint}`;
+  });
 }

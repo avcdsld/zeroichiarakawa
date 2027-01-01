@@ -1,9 +1,11 @@
 import { isOwner } from '#/lib/auth';
 import { drafts } from '#/lib/db';
+import { publicKey } from '#/lib/push';
 import { FadeLink } from '#/ui/fade-link';
 import { codeSrc, formatDay } from '#/ui/log-post';
 import { Editor } from './editor';
 import { Generate } from './generate';
+import { Phone } from './phone';
 
 export default async function Page() {
   // layout の確認は表示のためのもの。中身を読む側でも必ず確かめる。
@@ -55,6 +57,8 @@ export default async function Page() {
           ))}
         </ul>
       </section>
+
+      <Phone publicKey={await publicKey()} />
     </>
   );
 }
