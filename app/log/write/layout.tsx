@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { isOwner } from '#/lib/auth';
 import { BackLink } from '#/ui/back-link';
 import { login } from './actions';
@@ -6,7 +6,12 @@ import { login } from './actions';
 export const metadata: Metadata = {
   title: '書く',
   robots: { index: false, follow: false },
+  // ホーム画面に置くと、ここから先が一つのアプリとして開く。
+  manifest: '/log.webmanifest',
+  appleWebApp: { title: '記録', statusBarStyle: 'black' },
+  icons: { icon: '/icon.png', apple: '/images/log-180.png' },
 };
+export const viewport: Viewport = { themeColor: '#0a0a0b' };
 export const dynamic = 'force-dynamic';
 // 生成は一分前後かかる。
 export const maxDuration = 300;

@@ -1,6 +1,6 @@
 import postgres from 'postgres';
 
-// 表は三つ。下書きと公開済みは同じ行で、published_at があるかどうかだけが違う。
+// 下書きと公開済みは同じ行で、published_at があるかどうかだけが違う。
 // 捨てた行は消さずに残す。次の生成に「何を、なぜ捨てたか」を渡すため。
 const SCHEMA = `
 create table if not exists prompt (
@@ -25,6 +25,15 @@ create table if not exists photo (
   id      integer generated always as identity primary key,
   post_id integer not null references post on delete cascade,
   bytes   bytea not null
+);
+create table if not exists device (
+  endpoint text primary key,
+  device   jsonb not null
+);
+create table if not exists push_key (
+  id      integer primary key default 1 check (id = 1),
+  public  text not null,
+  private text not null
 );
 `;
 
