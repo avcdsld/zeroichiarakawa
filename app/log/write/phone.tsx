@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { addDevice, removeDevice } from './actions';
+import { inApp } from './recent';
 import { button, Problem, useAct } from './ui';
 
 const bytes = (base64url: string) =>
@@ -18,6 +19,8 @@ export function Phone({ publicKey }: { publicKey: string }) {
   const [state, setState] = useState<'' | 'none' | 'off' | 'on' | 'denied'>('');
 
   useEffect(() => {
+    // Android アプリの中では、アプリが自分で通知を出す。
+    if (inApp()) return;
     (async () => {
       if (!('serviceWorker' in navigator)) return setState('none');
       const reg = await navigator.serviceWorker.register('/log-sw.js', {

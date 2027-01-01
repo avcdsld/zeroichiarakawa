@@ -1,7 +1,7 @@
 import { isCron } from '#/lib/auth';
 import { find } from '#/lib/db';
 import { generated, generate, today } from '#/lib/poet';
-import { notify } from '#/lib/push';
+import { announce, notify } from '#/lib/push';
 
 export const maxDuration = 300;
 
@@ -14,11 +14,7 @@ export async function GET(request: Request) {
   try {
     const id = await generate('', true);
     const post = await find(String(id));
-    await notify({
-      title: post?.body || '今日の下書き',
-      body: post?.code ?? '',
-      url: `/log/write/${id}`,
-    });
+    if (post) await notify(announce(post));
     return Response.json({ id });
   } catch (e) {
     await notify({
