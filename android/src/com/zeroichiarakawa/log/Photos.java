@@ -29,7 +29,7 @@ import org.json.JSONArray;
  * /log/phone/photo/番号    長辺 1600px の JPEG
  *
  * どれもサーバーには届かず、ここで答える。写真が端末の外へ出るのは、ページで選んで保存したときと、
- * Morning が下書きの材料として送るとき。どちらも縮小して描き直したもので、撮影場所は含まない。
+ * Morning が人の写っていないものを下書きの材料として送るとき。どちらも縮小して描き直したもので、撮影場所は含まない。
  */
 final class Photos {
     private static final int MANY = 24;
@@ -47,7 +47,7 @@ final class Photos {
                     return reply(200, "image/jpeg", jpeg(
                             context.getContentResolver().loadThumbnail(uri(path.get(3)), new Size(320, 320), null)));
                 case "photo":
-                    return reply(200, "image/jpeg", read(context, path.get(3)));
+                    return reply(200, "image/jpeg", jpeg(read(context, path.get(3))));
             }
         } catch (IOException | RuntimeException e) {
             Log.w("Photos", url.toString(), e);
@@ -76,18 +76,18 @@ final class Photos {
     }
 
     /** 描き直すので、撮影場所などの付帯情報は残らない。ブラウザが読めない HEIC もここで JPEG になる。 */
-    static byte[] read(Context context, String id) throws IOException {
-        return jpeg(ImageDecoder.decodeBitmap(
+    static Bitmap read(Context context, String id) throws IOException {
+        return ImageDecoder.decodeBitmap(
                 ImageDecoder.createSource(context.getContentResolver(), uri(id)),
                 (decoder, info, source) -> {
                     Size size = info.getSize();
                     float k = Math.min(1, 1600f / Math.max(size.getWidth(), size.getHeight()));
                     decoder.setTargetSize(Math.round(size.getWidth() * k), Math.round(size.getHeight() * k));
                     decoder.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
-                }));
+                });
     }
 
-    private static byte[] jpeg(Bitmap image) {
+    static byte[] jpeg(Bitmap image) {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         image.compress(Bitmap.CompressFormat.JPEG, 85, out);
         return out.toByteArray();

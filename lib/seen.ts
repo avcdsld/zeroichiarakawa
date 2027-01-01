@@ -1,11 +1,11 @@
 import sharp from 'sharp';
 import { db } from './db';
 
-// Android アプリが送ってきた写真。下書きの材料にだけ使い、撮った翌日の終わりまで置く。
+// Android アプリが、人の写っていないものを選んで送ってきた写真。下書きの材料にだけ使い、撮った翌日の終わりまで置く。
 
 export type Seen = { key: string; taken_at: Date };
 
-const MANY = 16;
+const MANY = 6;
 
 /**
  * きのうと今日に撮ったものを古い順に。多い日は、一日に散らばるように間引く。

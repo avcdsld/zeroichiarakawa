@@ -38,4 +38,5 @@ yarn-error.log*
 
 # android
 /android/out/
+/android/lib/
 /android/key.jks

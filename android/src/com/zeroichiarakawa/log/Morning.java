@@ -12,6 +12,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.FileUtils;
 import android.util.Log;
@@ -22,17 +23,18 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.Collections;
 import java.util.List;
 import org.json.JSONObject;
 
 /**
- * 一時間おきに、撮った写真を下書きの材料としてサイトへ送る。
+ * 一時間おきに、撮った写真のうち人の写っていないものを、下書きの材料としてサイトへ送る。
  * それから「知らせることはあるか」と尋ね、前と違う答えなら通知を出す。
  * 何をいつ知らせるかは、サイトの /log/write/notice が決める。
  */
 public class Morning extends JobService {
     private static final long HOUR = 60 * 60 * 1000;
-    private static final int ONCE = 12;
+    private static final int ONCE = 3;
 
     static void schedule(Context context) {
         JobScheduler jobs = context.getSystemService(JobScheduler.class);
@@ -81,35 +83,38 @@ public class Morning extends JobService {
     }
 
     /**
-     * まだ送っていない写真を、下書きの材料として送る。送れた枚数を返す。
-     * 一度にたくさん撮ったときは、その中から散らばるように選ぶ。
+     * 前に調べたあとに撮った写真から、人の写っていないものを数枚だけ、下書きの材料として送る。
+     * 送れた枚数を返す。
      */
     static synchronized int send(Context context) {
-        long sent = memory(context).getLong("sent", 0);
+        long last = memory(context).getLong("last", 0);
         List<long[]> photos = Photos.recent(context);
-        photos.removeIf(p -> p[0] <= sent);
-        photos.sort((a, b) -> Long.compare(a[0], b[0]));
+        photos.removeIf(p -> p[0] <= last);
+        if (photos.isEmpty()) return 0;
+        Collections.shuffle(photos);
         int count = 0;
         try {
-            int n = Math.min(ONCE, photos.size());
-            for (int i = 1; i <= n; i++) {
-                long[] p = photos.get(i * photos.size() / n - 1);
-                if (post(context, p[0], p[1])) count++;
-                memory(context).edit().putLong("sent", p[0]).apply();
-            }
+            for (long[] p : photos) if (count < ONCE && post(context, p[0], p[1])) count++;
+            long newest = photos.stream().mapToLong(p -> p[0]).max().getAsLong();
+            memory(context).edit().putLong("last", newest).apply();
         } catch (IOException e) {
-            // 圏外やログイン前など。次のときに、ここから続ける。
+            // 圏外やログイン前など。次のときに、もう一度はじめから調べる。
             Log.w("Morning", e);
         }
         return count;
     }
 
-    /** 開けない写真と、サイトが受け取れない写真は、飛ばして false を返す。届かなかったときは例外にする。 */
+    /**
+     * 人が写っていそうなら送らない。開けない、調べられない、サイトが受け取れないときも、飛ばして false を返す。
+     * 届かなかったときだけ例外にする。
+     */
     private static boolean post(Context context, long id, long taken) throws IOException {
         byte[] jpeg;
         try {
-            jpeg = Photos.read(context, String.valueOf(id));
-        } catch (IOException | RuntimeException e) {
+            Bitmap image = Photos.read(context, String.valueOf(id));
+            if (People.in(context, image)) return false;
+            jpeg = Photos.jpeg(image);
+        } catch (IOException | RuntimeException | LinkageError e) {
             Log.w("Morning", "photo " + id, e);
             return false;
         }

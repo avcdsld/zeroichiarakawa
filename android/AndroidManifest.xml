@@ -20,7 +20,8 @@
         android:label="@string/name"
         android:icon="@mipmap/icon"
         android:theme="@style/Dark"
-        android:allowBackup="false">
+        android:allowBackup="false"
+        android:extractNativeLibs="true">
 
         <activity
             android:name=".Main"

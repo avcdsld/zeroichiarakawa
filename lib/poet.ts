@@ -123,8 +123,8 @@ export function composeNote(o: Given): string {
     `# 今日\n${o.day}` + (o.seed ? `\n今日の材料：${o.seed}` : ''),
     o.photos.length > 0 && `# 写真\n${aboutPhotos(o.photos)}`,
     `# 出力
-たがいに離れた案を三つ書く。写真があれば、別々の写真から書く。
-drafts に三つの案（text が本文、fact はもとにした事実を一文で）、pick に選んだ案の番号（0 から 2）、why に選んだ理由とほかを落とした理由を二文以内で入れる。`,
+たがいに離れた案を三つまで書く。写真があれば、別々の写真から書く。取り上げるものがなければ drafts を空にし、why にその理由を書く。
+drafts に案（text が本文、fact はもとにした事実を一文で）、pick に選んだ案の番号（0 から）、why に選んだ理由とほかを落とした理由を二文以内で入れる。`,
   ]
     .filter(Boolean)
     .join('\n\n');
@@ -217,6 +217,9 @@ async function withImages(
   return [...images.flat(), { type: 'text' as const, text }];
 }
 
+/** 材料に取り上げるものがなかった。 */
+export class Nothing extends Error {}
+
 /** コード詩かつぶやきを一つつくり、下書きとして置く。公開はしない。 */
 export async function generate(
   kind: Kind,
@@ -286,6 +289,7 @@ export async function generate(
           },
         }));
 
+  if (!value.drafts.length) throw new Nothing(value.why);
   const draft: Draft | undefined = value.drafts[value.pick];
   if (!draft) throw new Error('選ばれた案がありません');
 
