@@ -18,7 +18,7 @@ function diarySlugs(): string[] {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = ['', '/cv', '/diary'];
+  const staticPages = ['', '/cv', '/diary', '/log'];
 
   const itemPages = menuData
     .filter((section) => section.name === 'Works')

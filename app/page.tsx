@@ -77,13 +77,19 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Diary Section */}
-      <section className="mx-auto max-w-5xl px-6 pb-32">
+      {/* Diary and Log */}
+      <section className="mx-auto flex max-w-5xl gap-10 px-6 pb-32">
         <FadeLink
           href="/diary"
           className="text-xs tracking-[0.3em] text-gray-400 transition-opacity hover:opacity-50"
         >
           {t('DIARY →', '日記 →')}
+        </FadeLink>
+        <FadeLink
+          href="/log"
+          className="text-xs tracking-[0.3em] text-gray-400 transition-opacity hover:opacity-50"
+        >
+          {t('LOG →', '記録 →')}
         </FadeLink>
       </section>
 

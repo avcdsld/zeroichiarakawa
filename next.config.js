@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // 記録に添える写真のぶん。Vercel の関数が受け取れる上限は 4.5MB。
+  experimental: { serverActions: { bodySizeLimit: '4.5mb' } },
   async rewrites() {
     return {
       // beforeFiles runs ahead of the /works/[slug] dynamic route, so this
