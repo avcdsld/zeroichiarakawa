@@ -5,7 +5,6 @@ import { isOwner } from '#/lib/auth';
 import { find } from '#/lib/db';
 import { t } from '#/lib/i18n';
 import { BackLink } from '#/ui/back-link';
-import { FadeLink } from '#/ui/fade-link';
 import { codeSrc, formatDay, LogPost } from '#/ui/log-post';
 
 type Props = { params: Promise<{ id: string }> };
@@ -45,7 +44,7 @@ export default async function Page({ params }: Props) {
     <div className="min-h-[100svh]">
       <BackLink href="/log" />
       <div className="mx-auto max-w-2xl px-6 py-24 md:px-12">
-        <LogPost post={post} />
+        <LogPost post={post} owner={await isOwner()} />
         {post.code && (
           <details className="mt-12">
             <summary className="cursor-pointer text-xs text-gray-400 hover:opacity-50">
@@ -55,14 +54,6 @@ export default async function Page({ params }: Props) {
               {post.code}
             </pre>
           </details>
-        )}
-        {(await isOwner()) && (
-          <FadeLink
-            href={`/log/write/${post.id}`}
-            className="mt-12 inline-block text-xs text-gray-400 hover:opacity-50"
-          >
-            直す
-          </FadeLink>
         )}
       </div>
     </div>

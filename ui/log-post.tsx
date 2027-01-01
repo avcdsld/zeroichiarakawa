@@ -42,7 +42,15 @@ function Linked({ text }: { text: string }) {
 }
 
 // 画像の大きさは中身で決まり、前もってはわからないので <img> のまま置く。
-export function LogPost({ post, href }: { post: Post; href?: string }) {
+export function LogPost({
+  post,
+  href,
+  owner,
+}: {
+  post: Post;
+  href?: string;
+  owner: boolean;
+}) {
   const images = [
     ...(post.code ? [{ src: codeSrc(post), alt: post.code }] : []),
     ...post.photos.map((id) => ({ src: `/log/photo/${id}`, alt: '' })),
@@ -78,6 +86,14 @@ export function LogPost({ post, href }: { post: Post; href?: string }) {
         )}
         {post.lang && <span>{post.lang}</span>}
         {post.made && <span>生成：{post.made.model}</span>}
+        {owner && (
+          <FadeLink
+            href={`/log/write/${post.id}`}
+            className="text-gray-300 underline underline-offset-4 hover:opacity-50"
+          >
+            直す
+          </FadeLink>
+        )}
       </p>
     </article>
   );
