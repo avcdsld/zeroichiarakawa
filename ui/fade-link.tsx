@@ -14,6 +14,10 @@ type FadeLinkProps = {
   children: ReactNode;
   className?: string;
   back?: boolean;
+  // A step sideways, between pages of one series. It takes the place of the
+  // current page in the history, so that going back leaves the series in one
+  // step instead of retracing it.
+  sibling?: boolean;
 };
 
 const FADE_MS = 180;
@@ -35,7 +39,13 @@ function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-export function FadeLink({ href, children, className, back }: FadeLinkProps) {
+export function FadeLink({
+  href,
+  children,
+  className,
+  back,
+  sibling,
+}: FadeLinkProps) {
   const router = useRouter();
 
   const handleClick = (e: React.MouseEvent) => {
@@ -52,6 +62,9 @@ export function FadeLink({ href, children, className, back }: FadeLinkProps) {
       pauseScrollRecording();
       if (back && arrivedFromInsideSite()) {
         router.back();
+      } else if (sibling) {
+        declarePush(arrivedFromInsideSite());
+        router.replace(href);
       } else {
         declarePush();
         router.push(href);

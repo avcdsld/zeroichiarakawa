@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, type ReactNode } from 'react';
 import Image from 'next/image';
 import { t } from '#/lib/i18n';
 import { BackLink } from '#/ui/back-link';
@@ -39,7 +39,7 @@ function formatDate(iso: string) {
   return `${d.getFullYear()}.${d.getMonth() + 1}`;
 }
 
-export function CodePoetryGallery() {
+export function CodePoetryGallery({ nav }: { nav: ReactNode }) {
   const [filter, setFilter] = useState<string | null>(null);
   const [shown, setShown] = useState(PAGE_SIZE);
   const [lightbox, setLightbox] = useState<{
@@ -166,6 +166,8 @@ export function CodePoetryGallery() {
             </button>
           </div>
         )}
+
+        {nav}
       </div>
 
       {/* Lightbox */}
