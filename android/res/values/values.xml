@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="name">log</string>
+    <string name="site" translatable="false">https://zeroichiarakawa.com</string>
+    <color name="paper">#FAFAFA</color>
+    <color name="night">#0A0A0B</color>
+    <style name="Dark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+        <item name="android:statusBarColor">@color/night</item>
+        <item name="android:navigationBarColor">@color/night</item>
+    </style>
+</resources>

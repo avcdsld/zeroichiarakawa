@@ -1,0 +1,4 @@
+{
+  "fluid": true,
+  "crons": [{ "path": "/api/daily", "schedule": "0 21 * * *" }]
+}
