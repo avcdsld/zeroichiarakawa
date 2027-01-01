@@ -40,6 +40,22 @@ export default function Page() {
         {/* Selected Works */}
         <Section title={t('SELECTED WORKS', '主要作品')}>
           <WorkItem
+            title="assumevalid"
+            href="/works/assumevalid"
+            desc={t(
+              'A blockchain that permits not verifying, and one node that goes on calculating',
+              '検証しないことを許容するブロックチェーンと、それでも計算を続ける一台のノード',
+            )}
+          />
+          <WorkItem
+            title="upgradeTo(Leviathan)"
+            href="/works/leviathan"
+            desc={t(
+              'One hundred upgradeable contracts that turn from a starry sky into Leviathan',
+              '星空からリヴァイアサンへ切り替わる、100個のスマートコントラクト',
+            )}
+          />
+          <WorkItem
             title="BUGCAT"
             href="/works/bugcat"
             desc={t(
@@ -56,27 +72,11 @@ export default function Page() {
             )}
           />
           <WorkItem
-            title="CodeTEI"
-            href="/works/code-tei"
-            desc={t(
-              'A TEI extension for archiving executable poetry',
-              '実行可能詩のアーカイブのためのTEI拡張',
-            )}
-          />
-          <WorkItem
             title="DeepSea"
             href="/works/deepsea"
             desc={t(
               'A code-poem exploring system states through testing',
               'テストによりシステム状態を探索するコード詩',
-            )}
-          />
-          <WorkItem
-            title="inside window"
-            href="/works/inside-window"
-            desc={t(
-              'Excavating poetic spaces in browser runtime',
-              'ブラウザ実行環境における詩的空間の発掘',
             )}
           />
         </Section>
