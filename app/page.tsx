@@ -1,5 +1,3 @@
-'use client';
-
 import { menuData, type Item } from '#/lib/menu-data';
 import { t } from '#/lib/i18n';
 import Image from 'next/image';
@@ -10,6 +8,11 @@ import { workCardImage, WORK_CARD_SIZES } from '#/lib/work-image';
 export default function Page() {
   const links = menuData.find((s) => s.name === 'Links')?.items || [];
   const works = menuData.find((s) => s.name === 'Works')?.items || [];
+
+  // Server-rendered on purpose: the year is fixed at build time. Computed again
+  // in the browser it would differ after New Year, and the failed hydration
+  // would wipe the language set on <html>.
+  const year = new Date().getFullYear();
 
   return (
     <div>
@@ -141,7 +144,7 @@ export default function Page() {
           >
             Copyleft
           </a>{' '}
-          <CopyleftMark /> {new Date().getFullYear()} Zeroichi Arakawa.
+          <CopyleftMark /> {year} Zeroichi Arakawa.
         </p>
       </footer>
     </div>
