@@ -419,11 +419,6 @@ Conceptual in nature yet grounded in the real resource of the world computer, it
         externalUrls: ['https://note.com/zeroichiarakawa'],
       },
       {
-        name: 'fxhash',
-        slug: '',
-        externalUrls: ['https://www.fxhash.xyz/u/Zeroichi%20Arakawa'],
-      },
-      {
         name: 'Verse',
         slug: '',
         externalUrls: ['https://verse.works/zeroichi-arakawa'],

@@ -172,7 +172,7 @@ export default function Page() {
             )}
             venue={t('fxhash, Online', 'fxhash, オンライン')}
             works="[inside window]"
-            href="https://www.fxhash.xyz/generative/30729"
+            href="https://paragraph.com/@collectorscorner/the-art-collectors-corner-or-issue-7"
           />
           <CVItemLink
             year="2024.1"
@@ -207,7 +207,7 @@ export default function Page() {
             text="Crypto Art Fes 2022"
             venue={t('Shibuya Space Edge, Tokyo', '渋谷SPACE EDGE, 東京')}
             works={t('[Sakutaro Poems NFTs]', '[萩原朔太郎 詩のNFT]')}
-            href="https://conata.world/caf/2022"
+            href="https://voix.jp/biz/news/56573/"
           />
         </Section>
 
