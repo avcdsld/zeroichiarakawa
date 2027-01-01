@@ -3,7 +3,11 @@ import { t } from '#/lib/i18n';
 import Image from 'next/image';
 import { FadeLink } from '#/ui/fade-link';
 import { CopyleftMark } from '#/ui/copyleft-mark';
-import { workCardImage, WORK_CARD_SIZES } from '#/lib/work-image';
+import {
+  workCardImage,
+  WORK_CARD_SIZES,
+  WORK_LEAD_SIZES,
+} from '#/lib/work-image';
 
 const navLink = 'p-3 transition-opacity hover:opacity-50';
 
@@ -56,6 +60,9 @@ export default function Page() {
             const image = workCardImage(item);
             const href = item.slug ? `/${item.slug}` : item.externalUrls?.[0];
             const isExternal = !item.slug;
+            // The newest work leads, across the full width of the grid.
+            const isLead = idx === 0;
+            const cell = isLead ? 'sm:col-span-full' : undefined;
 
             const content = (
               <div className="group block w-full py-6 text-left">
@@ -64,15 +71,19 @@ export default function Page() {
                     <Image
                       src={image}
                       alt={item.name}
-                      width={640}
-                      height={360}
-                      sizes={WORK_CARD_SIZES}
+                      width={isLead ? 1920 : 640}
+                      height={isLead ? 1080 : 360}
+                      sizes={isLead ? WORK_LEAD_SIZES : WORK_CARD_SIZES}
                       className="h-full w-full object-cover"
                     />
                   </div>
                 )}
                 <div className="flex items-baseline justify-between">
-                  <span className="text-base text-gray-300 transition-opacity group-hover:opacity-70">
+                  <span
+                    className={`${
+                      isLead ? 'text-xl md:text-2xl' : 'text-base'
+                    } text-gray-300 transition-opacity group-hover:opacity-70`}
+                  >
                     {item.nameJa ? t(item.name, item.nameJa) : item.name}
                   </span>
                   <span className="text-sm text-gray-400">{item.year}</span>
@@ -81,11 +92,17 @@ export default function Page() {
             );
 
             return isExternal && href ? (
-              <a key={idx} href={href} target="_blank" rel="noreferrer">
+              <a
+                key={idx}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className={cell}
+              >
                 {content}
               </a>
             ) : (
-              <FadeLink key={idx} href={href ?? '/'}>
+              <FadeLink key={idx} href={href ?? '/'} className={cell}>
                 {content}
               </FadeLink>
             );

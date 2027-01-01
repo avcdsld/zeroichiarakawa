@@ -15,6 +15,9 @@ export function workCardImage(item: Item): string | null {
 export const WORK_CARD_SIZES =
   '(min-width: 1024px) 320px, (min-width: 640px) 45vw, 90vw';
 
+// The first work takes the whole row.
+export const WORK_LEAD_SIZES = '(min-width: 1024px) 976px, 95vw';
+
 // Images on a detail page reach past the text, as far as three limits allow:
 // the page (1104px), the height of a laptop screen (720px), so that a whole
 // image can be seen at once, and the file's own pixels. They never get narrower
