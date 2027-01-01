@@ -2,10 +2,12 @@
 
 import { useState, useSyncExternalStore } from 'react';
 
-// Android アプリの中では、共有と保存をアプリが引き受ける（android/…/Share.java）。
+// Android アプリの中では、共有もコピーも保存もアプリが引き受ける（android/…/Share.java）。
+// アプリの中のページからは、ブラウザの共有やコピーが使えない。
 // images は data: URL を並べた JSON。
 type App = {
   share(text: string, images: string): void;
+  copy(text: string): void;
   save(images: string, name: string): boolean;
 };
 const app = () => (window as { LogApp?: App }).LogApp;
@@ -43,8 +45,8 @@ const sharable = () =>
         files: [new File([], 'a.png', { type: 'image/png' })],
       }),
   );
-// 前の版のアプリには、共有も保存もない。
-const savable = () => Boolean(app()) || !navigator.userAgent.includes('LogApp');
+// 前の版のアプリでは、どれもできない。
+const usable = () => Boolean(app()) || !navigator.userAgent.includes('LogApp');
 
 /** 文と画像を X などへ持っていくための、本人にだけ見えるボタン。 */
 export function Share({
@@ -57,7 +59,7 @@ export function Share({
   images: string[];
 }) {
   const canShare = useSyncExternalStore(never, sharable, () => false);
-  const canSave = useSyncExternalStore(never, savable, () => false);
+  const canUse = useSyncExternalStore(never, usable, () => false);
   const [busy, setBusy] = useState(false);
   const [said, setSaid] = useState('');
 
@@ -109,7 +111,14 @@ export function Share({
     return '保存しました';
   }
 
-  if (!text && !images.length) return null;
+  async function copy() {
+    const native = app();
+    if (native) native.copy(text);
+    else await navigator.clipboard.writeText(text);
+    return 'コピーしました';
+  }
+
+  if (!canUse || (!text && !images.length)) return null;
   return (
     <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-gray-500">
       {canShare && (
@@ -126,18 +135,13 @@ export function Share({
         <button
           type="button"
           disabled={busy}
-          onClick={() =>
-            run(async () => {
-              await navigator.clipboard.writeText(text);
-              return 'コピーしました';
-            }, false)
-          }
+          onClick={() => run(copy, false)}
           className={link}
         >
           文をコピー
         </button>
       )}
-      {images.length > 0 && canSave && (
+      {images.length > 0 && (
         <button
           type="button"
           disabled={busy}

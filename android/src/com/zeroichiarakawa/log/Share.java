@@ -2,6 +2,7 @@ package com.zeroichiarakawa.log;
 
 import android.app.Activity;
 import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Intent;
@@ -17,7 +18,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 
 /**
- * ページ（ui/share.tsx）から受け取った文と画像を、ほかのアプリに渡すか、写真として保存する。
+ * ページ（ui/share.tsx）から受け取った文と画像を、ほかのアプリに渡すか、写しを取るか、写真として保存する。
  * 渡すときも、画像はいったん端末の Pictures/log に置く。DCIM の外なので、下書きの材料にはならない。
  */
 final class Share {
@@ -42,6 +43,12 @@ final class Share {
             send.setClipData(clip);
         }
         activity.startActivity(Intent.createChooser(send, null));
+    }
+
+    @JavascriptInterface
+    public void copy(String text) {
+        activity.getSystemService(ClipboardManager.class)
+                .setPrimaryClip(ClipData.newPlainText(null, text));
     }
 
     @JavascriptInterface
