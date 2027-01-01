@@ -93,7 +93,7 @@ export function CodePoetryGallery() {
               {poem.media.length > 0 && poem.media[0].type === 'image' && (
                 <button
                   onClick={() => setLightbox({ poem, index: 0 })}
-                  className="bg-gray-1000 mb-3 block w-full cursor-zoom-in overflow-hidden rounded-lg"
+                  className="bg-gray-1000 mb-3 block w-full cursor-zoom-in overflow-hidden"
                 >
                   <Image
                     src={`/images/codepoetry/${poem.media[0].src}`}
@@ -106,7 +106,7 @@ export function CodePoetryGallery() {
                 </button>
               )}
               {poem.media.length > 0 && poem.media[0].type === 'video' && (
-                <div className="mb-3 overflow-hidden rounded-lg">
+                <div className="mb-3 overflow-hidden">
                   <video
                     src={`/images/codepoetry/${poem.media[0].src}`}
                     controls

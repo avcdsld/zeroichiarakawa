@@ -8,14 +8,14 @@ import { setLanguage } from '#/lib/language';
 // changes nothing about the layout.
 export function LanguageToggle() {
   return (
-    <div className="fixed right-6 top-6 z-50 flex gap-2 text-xs md:right-12 md:top-12">
+    <div className="absolute right-3 top-3 z-50 flex text-sm md:right-9 md:top-9 xl:fixed">
       {LANGUAGES.map((lang, index) => (
-        <div key={lang} className="flex gap-2">
+        <div key={lang} className="flex items-center">
           {index > 0 && <span className="text-gray-400">/</span>}
           <button
             onClick={() => setLanguage(lang)}
             data-lang-button={lang}
-            className="text-gray-400 transition-opacity hover:opacity-70"
+            className="p-3 text-gray-400 transition-opacity hover:opacity-70"
           >
             {lang.toUpperCase()}
           </button>

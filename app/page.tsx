@@ -5,6 +5,8 @@ import { FadeLink } from '#/ui/fade-link';
 import { CopyleftMark } from '#/ui/copyleft-mark';
 import { workCardImage, WORK_CARD_SIZES } from '#/lib/work-image';
 
+const navLink = 'p-3 transition-opacity hover:opacity-50';
+
 export default function Page() {
   const links = menuData.find((s) => s.name === 'Links')?.items || [];
   const works = menuData.find((s) => s.name === 'Works')?.items || [];
@@ -18,6 +20,17 @@ export default function Page() {
     <div>
       {/* Hero Section */}
       <section className="relative flex min-h-[100svh] flex-col items-center justify-center px-6">
+        <nav className="absolute left-3 top-3 flex text-sm text-gray-400 md:left-9 md:top-9">
+          <a href="#works" className={navLink}>
+            {t('Works', '作品')}
+          </a>
+          <FadeLink href="/diary" className={navLink}>
+            {t('Diary', '日記')}
+          </FadeLink>
+          <FadeLink href="/cv" className={navLink}>
+            CV
+          </FadeLink>
+        </nav>
         <h1 className="text-2xl tracking-wide text-white/90 md:text-3xl">
           {t('Zeroichi Arakawa', '荒川 零一')}
         </h1>
@@ -47,7 +60,7 @@ export default function Page() {
             const content = (
               <div className="group block w-full py-6 text-left">
                 {image && (
-                  <div className="bg-gray-1000 mb-4 aspect-video w-full overflow-hidden rounded-lg opacity-90 transition-opacity group-hover:opacity-100">
+                  <div className="bg-gray-1000 mb-4 aspect-video w-full overflow-hidden opacity-90 transition-opacity group-hover:opacity-100">
                     <Image
                       src={image}
                       alt={item.name}
@@ -91,17 +104,17 @@ export default function Page() {
       </section>
 
       {/* Bio Section */}
-      <section className="mx-auto max-w-2xl px-6 pb-32">
+      <section className="mx-auto max-w-5xl px-6 pb-32">
         <h2 className="mb-12 text-xs tracking-[0.3em] text-gray-400">
-          {t('BIO', 'BIO')}
+          {t('BIO', '略歴')}
         </h2>
-        <p className="text-sm leading-loose text-gray-400">
+        <p className="max-w-2xl text-base leading-loose text-gray-300">
           {t(
             'Zeroichi Arakawa explores program code as a medium that is read, tested, and executed. His practice examines the literary and structural beauty of code while foregrounding the experiences produced through verification and runtime environments.',
             'プログラムコードを「読まれ、テストされ、実行される」媒体として捉え、その文学的・構造的な美しさと、検証や実行環境が生む経験を主題に探索と実験を続けている。',
           )}
         </p>
-        <p className="mt-6 text-sm leading-loose text-gray-400">
+        <p className="mt-6 max-w-2xl text-base leading-loose text-gray-300">
           {t(
             'PhD candidate at IAMAS (Institute of Advanced Media Arts and Sciences), Japan. Alongside his artistic practice, he researches and writes on the reading of code.',
             '情報科学芸術大学院大学（IAMAS）博士後期課程在籍。制作と並行して、コードを読むことをめぐる研究・執筆を行っている。',
@@ -111,13 +124,15 @@ export default function Page() {
           href="/cv"
           className="mt-8 inline-block text-sm text-gray-400 transition-opacity hover:opacity-50"
         >
-          {t('Full CV →', 'Full CV →')}
+          {t('Full CV →', 'CV →')}
         </FadeLink>
       </section>
 
       {/* Links Section */}
-      <section className="mx-auto max-w-2xl px-6 pb-32">
-        <h2 className="mb-12 text-xs tracking-[0.3em] text-gray-400">LINKS</h2>
+      <section className="mx-auto max-w-5xl px-6 pb-32">
+        <h2 className="mb-12 text-xs tracking-[0.3em] text-gray-400">
+          {t('LINKS', 'リンク')}
+        </h2>
         <div className="flex flex-wrap gap-x-8 gap-y-4">
           {links.map((item: Item) => (
             <a

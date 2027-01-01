@@ -34,7 +34,7 @@ function Description({ text }: { text: string }) {
         ) : (
           <p
             key={i}
-            className="whitespace-pre-wrap text-sm leading-loose text-gray-400"
+            className="whitespace-pre-wrap text-base leading-loose text-gray-300"
           >
             {part.replace(/^\n/, '').replace(/\n$/, '')}
           </p>
