@@ -43,16 +43,16 @@ export default function Page() {
             title="assumevalid"
             href="/works/assumevalid"
             desc={t(
-              'A blockchain that permits not verifying, and one node that goes on calculating',
-              '検証しないことを許容するブロックチェーンと、それでも計算を続ける一台のノード',
+              'A blockchain that permits not verifying',
+              '検証しないことを許容するブロックチェーン',
             )}
           />
           <WorkItem
             title="upgradeTo(Leviathan)"
             href="/works/leviathan"
             desc={t(
-              'One hundred upgradeable contracts that turn from a starry sky into Leviathan',
-              '星空からリヴァイアサンへ切り替わる、100個のスマートコントラクト',
+              '100 contracts that turn from a starry sky into Leviathan',
+              '星空からリヴァイアサンへ切り替わる100のコントラクト',
             )}
           />
           <WorkItem
