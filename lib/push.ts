@@ -1,6 +1,6 @@
 import { generateVAPIDKeys, sendNotification } from 'web-push';
 import type { PushSubscription } from 'web-push';
-import { db } from './db';
+import { db, type Post } from './db';
 
 export type Device = PushSubscription;
 export type Notice = { title: string; body: string; url: string };
@@ -21,6 +21,13 @@ async function keys() {
     values (${made.publicKey}, ${made.privateKey}) on conflict do nothing`;
   return (await read())[0];
 }
+
+/** 朝の下書きを知らせる文面。 */
+export const announce = (post: Post): Notice => ({
+  title: post.body || '今日の下書き',
+  body: post.code,
+  url: `/log/write/${post.id}`,
+});
 
 export const publicKey = async () => (await keys()).public;
 

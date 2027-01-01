@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import type { Post } from '#/lib/db';
 import { asLook, LOOKS } from '#/lib/looks';
 import { drop, preview, save, unpublish } from './actions';
+import { Recent } from './recent';
 import { button, field, Problem, useAct } from './ui';
 
 type Photo = { key: string; src: string; id?: number; blob?: Blob };
@@ -66,6 +67,19 @@ export function Editor({ post }: { post?: Post }) {
         setUnread(`${file.name} は開けない形式でした`);
       }
     }
+  }
+
+  async function toggle(src: string) {
+    setUnread('');
+    if (photos.some((p) => p.key === src))
+      return setPhotos((all) => all.filter((p) => p.key !== src));
+    const r = await fetch(src);
+    if (!r.ok) return setUnread('この写真は開けませんでした');
+    const blob = await r.blob();
+    setPhotos((all) => [
+      ...all.filter((p) => p.key !== src),
+      { key: src, src: URL.createObjectURL(blob), blob },
+    ]);
   }
 
   async function submit(publish: boolean) {
@@ -214,6 +228,7 @@ export function Editor({ post }: { post?: Post }) {
         </label>
       </div>
       <Problem text={error || unread} />
+      <Recent chosen={photos.map((p) => p.key)} onToggle={toggle} />
 
       {post?.published_at && (
         <button
