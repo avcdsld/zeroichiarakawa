@@ -7,7 +7,7 @@ import { menuData, type Photo } from '#/lib/menu-data';
 import { t, TBlock } from '#/lib/i18n';
 import { workDetailWidth } from '#/lib/work-image';
 import { BackLink } from '#/ui/back-link';
-import { FadeLink } from '#/ui/fade-link';
+import { WorkNav } from '#/ui/work-nav';
 
 // Where a link leads, shown small beside its name. Pages and files of this site
 // need no such notice.
@@ -81,11 +81,7 @@ function Description({ text }: { text: string }) {
   );
 }
 
-// Only works with their own page take part in the prev/next walk; the external
-// ones would drop the reader out of the site.
-const works = (menuData.find((s) => s.name === 'Works')?.items ?? []).filter(
-  (item) => item.slug,
-);
+const works = menuData.find((s) => s.name === 'Works')?.items ?? [];
 
 export function WorkDetail({
   slug,
@@ -94,14 +90,11 @@ export function WorkDetail({
   slug: string;
   image: Photo | null;
 }) {
-  const index = works.findIndex((item) => item.slug === 'works/' + slug);
-  const menuItem = works[index];
+  const menuItem = works.find((item) => item.slug === 'works/' + slug);
   if (!menuItem) {
     notFound();
   }
 
-  const previous = works[index - 1];
-  const next = works[index + 1];
   const title = menuItem.nameJa
     ? t(menuItem.name, menuItem.nameJa)
     : menuItem.name;
@@ -158,31 +151,7 @@ export function WorkDetail({
           </ul>
         )}
 
-        {(previous || next) && (
-          <nav className="mt-24 flex justify-between gap-6 border-t border-gray-800 pt-8 text-sm">
-            {previous ? (
-              <FadeLink
-                href={`/${previous.slug}`}
-                className="text-gray-400 transition-opacity hover:opacity-50"
-              >
-                ←{' '}
-                {previous.nameJa
-                  ? t(previous.name, previous.nameJa)
-                  : previous.name}
-              </FadeLink>
-            ) : (
-              <span />
-            )}
-            {next && (
-              <FadeLink
-                href={`/${next.slug}`}
-                className="text-right text-gray-400 transition-opacity hover:opacity-50"
-              >
-                {next.nameJa ? t(next.name, next.nameJa) : next.name} →
-              </FadeLink>
-            )}
-          </nav>
-        )}
+        <WorkNav slug={slug} />
       </div>
     </div>
   );

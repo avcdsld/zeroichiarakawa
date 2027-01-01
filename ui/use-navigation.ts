@@ -44,10 +44,14 @@ export function pauseScrollRecording() {
 // can be delivered after the render it caused, and history.state is Next's, who
 // replaces it wholesale as it takes over a freshly loaded document.
 let pushDeclared = false;
+// Whether the new entry has a page of this site behind it. Always so after a
+// push; a replaced entry inherits it from the one it took the place of.
+let pushInApp = true;
 let pushWatchdog = 0;
 
-export function declarePush() {
+export function declarePush(inApp = true) {
   pushDeclared = true;
+  pushInApp = inApp;
   clearTimeout(pushWatchdog);
   // A push that never lands must not be mistaken for the next navigation.
   pushWatchdog = window.setTimeout(() => {
@@ -181,13 +185,21 @@ export function useNavigation() {
         return;
       }
     } else if (pushed) {
-      // A push: a new page starts at the top, like a freshly opened one, and
-      // its entry is marked so a back link on it knows it can go back.
-      window.history.replaceState(
-        { ...(window.history.state ?? {}), [IN_APP]: true },
-        '',
-      );
-      window.scrollTo(0, 0);
+      // A push: a new page starts at the top, or at the section its link names,
+      // like a freshly opened one. Its entry is marked so a back link on it
+      // knows it can go back.
+      if (pushInApp) {
+        window.history.replaceState(
+          { ...(window.history.state ?? {}), [IN_APP]: true },
+          '',
+        );
+      }
+      const anchor = document.getElementById(window.location.hash.slice(1));
+      if (anchor) {
+        anchor.scrollIntoView();
+      } else {
+        window.scrollTo(0, 0);
+      }
       resumeScrollRecording();
       return;
     }
