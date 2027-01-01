@@ -10,7 +10,7 @@ export default function Page() {
     <div className="min-h-[100svh]">
       <BackLink />
 
-      <div className="mx-auto max-w-2xl px-6 py-24 md:px-8">
+      <div className="mx-auto max-w-2xl px-6 py-24 md:px-4">
         {/* Header */}
         <header className="mb-24">
           <h1 className="text-xl text-white">
@@ -237,9 +237,8 @@ export default function Page() {
                 {t(
                   'Doc(k)s (French experimental poetry review), 5e série, hors-série « Japon » — works published',
                   'フランスの実験詩誌『Doc(k)s』第5シリーズ 日本特集号 — 作品掲載',
-                )}
-                <span className="text-gray-400">
-                  {' '}
+                )}{' '}
+                <span className="inline-block text-gray-400">
                   [
                   <a
                     href="https://youtu.be/sbUEB13TdcY"
@@ -249,7 +248,10 @@ export default function Page() {
                   >
                     DeepSea
                   </a>
-                  ] [
+                  ]
+                </span>{' '}
+                <span className="inline-block text-gray-400">
+                  [
                   <a
                     href="https://youtu.be/KOUrPfp-pdE"
                     target="_blank"
@@ -258,8 +260,9 @@ export default function Page() {
                   >
                     inside window
                   </a>
-                  ] [嘘.nako]
-                </span>
+                  ]
+                </span>{' '}
+                <span className="inline-block text-gray-400">[嘘.nako]</span>
               </>
             }
           />
@@ -290,7 +293,7 @@ export default function Page() {
                 className="transition-opacity hover:opacity-50"
               >
                 「計算する詩 — コードという言語で思考すること」（MASSAGE
-                MAGAZINE）— 記事執筆
+                MAGAZINE）— <span className="inline-block">記事執筆</span>
               </a>,
             )}
           />
@@ -490,6 +493,22 @@ function WorkItem({
   );
 }
 
+// Each [title] stays in one piece when the line wraps.
+function Works({ children }: { children: ReactNode }) {
+  const parts =
+    typeof children === 'string' ? children.split(/(?<=\]) /) : [children];
+  return (
+    <>
+      {parts.map((part, i) => (
+        <span key={i}>
+          {i > 0 && ' '}
+          <span className="inline-block text-gray-400">{part}</span>
+        </span>
+      ))}
+    </>
+  );
+}
+
 function CVItemLink({
   year,
   text,
@@ -515,8 +534,8 @@ function CVItemLink({
         >
           {text}
         </a>
-        <span className="text-gray-400">（{venue}）</span>
-        <span className="text-gray-400"> {works}</span>
+        <span className="inline-block text-gray-400">（{venue}）</span>{' '}
+        <Works>{works}</Works>
       </span>
     </div>
   );
@@ -547,7 +566,7 @@ function PublicationItem({
         >
           {title}
         </a>
-        <span className="text-gray-400">　{venue}</span>
+        　<span className="inline-block text-gray-400">{venue}</span>
         {doi && (
           <>
             {' '}
@@ -589,7 +608,11 @@ function CVItemWithLink({
         >
           {linkText}
         </a>
-        {desc && <span className="text-gray-400">　{desc}</span>}
+        {desc && (
+          <>
+            　<span className="inline-block text-gray-400">{desc}</span>
+          </>
+        )}
       </span>
     </div>
   );

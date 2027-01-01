@@ -8,6 +8,16 @@
     font-family: var(--font-noto-serif-jp), serif;
   }
 
+  /* Japanese typesetting: no line starts with ー or a small kana, and the last
+     line of a paragraph is not left with a character or two. */
+  body {
+    line-break: strict;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
   h1,
   h2,
   h3,

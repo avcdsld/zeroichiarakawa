@@ -115,7 +115,7 @@ export function WorkDetail({
       {/* Content */}
       <div className="mx-auto max-w-3xl px-6 py-24 md:px-12">
         <header className="mb-16">
-          <h1 className="text-xl text-white">{title}</h1>
+          <h1 className="text-2xl text-white md:text-[28px]">{title}</h1>
           {menuItem.year && (
             <p className="mt-2 text-sm text-gray-400">{menuItem.year}</p>
           )}

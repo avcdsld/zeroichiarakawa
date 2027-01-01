@@ -4,9 +4,23 @@ import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import { t } from '#/lib/i18n';
 import { BackLink } from '#/ui/back-link';
-import poems from '#/lib/codepoetry-data.json';
+import posts from '#/lib/codepoetry-data.json';
 
-type Poem = typeof poems[number];
+type Poem = typeof posts[number];
+type Media = Poem['media'][number];
+
+// The data holds every post under the hashtag. Those without a picture have no
+// code to show here (most are replies), so they are left out.
+const poems = posts.filter((p) => p.media.length > 0);
+
+// A video is represented by a still saved next to it as <name>-poster.jpg.
+function thumbnail(media: Media) {
+  const file =
+    media.type === 'video'
+      ? media.src.replace(/\.[^.]+$/, '-poster.jpg')
+      : media.src;
+  return `/images/codepoetry/${file}`;
+}
 
 const LANGS = (() => {
   const counts: Record<string, number> = {};
@@ -47,7 +61,9 @@ export function CodePoetryGallery() {
 
       <div className="mx-auto max-w-4xl px-6 py-24 md:px-12">
         <header className="mb-12">
-          <h1 className="text-xl text-white">Code Poetry on X</h1>
+          <h1 className="text-2xl text-white md:text-[28px]">
+            Code Poetry on X
+          </h1>
           <p className="mt-2 text-sm text-gray-400">
             {t(`${poems.length} poems, 2023–`, `${poems.length}篇、 2023年〜`)}
           </p>
@@ -90,33 +106,32 @@ export function CodePoetryGallery() {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((poem) => (
             <article key={poem.id} className="group">
-              {poem.media.length > 0 && poem.media[0].type === 'image' && (
-                <button
-                  onClick={() => setLightbox({ poem, index: 0 })}
-                  className="bg-gray-1000 mb-3 block w-full cursor-zoom-in overflow-hidden"
-                >
-                  <Image
-                    src={`/images/codepoetry/${poem.media[0].src}`}
-                    alt={poem.title || 'code poetry'}
-                    width={640}
-                    height={640}
-                    sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 90vw"
-                    className="w-full object-contain transition-opacity group-hover:opacity-80"
-                  />
-                </button>
-              )}
-              {poem.media.length > 0 && poem.media[0].type === 'video' && (
-                <div className="mb-3 overflow-hidden">
-                  <video
-                    src={`/images/codepoetry/${poem.media[0].src}`}
-                    controls
-                    preload="metadata"
-                    className="w-full"
-                  />
-                </div>
-              )}
+              {/* Every poem gets the same space, so the rows
+                  line up whatever the proportions of the picture. */}
+              <button
+                onClick={() => setLightbox({ poem, index: 0 })}
+                aria-label={poem.title || 'code poetry'}
+                className="relative mb-3 block aspect-[4/3] w-full cursor-zoom-in overflow-hidden"
+              >
+                <Image
+                  src={thumbnail(poem.media[0])}
+                  alt=""
+                  width={640}
+                  height={480}
+                  sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 90vw"
+                  className="h-full w-full object-contain transition-opacity group-hover:opacity-80"
+                />
+                {poem.media[0].type === 'video' && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-3 right-3 text-xs text-gray-300"
+                  >
+                    ▶
+                  </span>
+                )}
+              </button>
               <div className="flex items-baseline justify-between gap-2">
-                <span className="truncate text-sm text-gray-300">
+                <span className="line-clamp-2 text-sm text-gray-300">
                   {poem.title || ' '}
                 </span>
                 <span className="flex-shrink-0 text-xs text-gray-500">
@@ -177,7 +192,7 @@ function Lightbox({
   onClose: () => void;
   onNav: (index: number) => void;
 }) {
-  const images = poem.media.filter((m) => m.type === 'image');
+  const images = poem.media;
   const current = images[index];
   if (!current) return null;
 
@@ -218,11 +233,21 @@ function Lightbox({
         className="flex max-h-[92vh] max-w-[92vw] flex-col items-center"
         onClick={(e) => e.stopPropagation()}
       >
-        <img
-          src={`/images/codepoetry/${current.src}`}
-          alt={poem.title || 'code poetry'}
-          className="max-h-[78vh] rounded object-contain"
-        />
+        {current.type === 'video' ? (
+          <video
+            src={`/images/codepoetry/${current.src}`}
+            controls
+            autoPlay
+            playsInline
+            className="max-h-[78vh]"
+          />
+        ) : (
+          <img
+            src={`/images/codepoetry/${current.src}`}
+            alt={poem.title || 'code poetry'}
+            className="max-h-[78vh] object-contain"
+          />
+        )}
         <div className="mt-3 text-center">
           {poem.title && <p className="text-sm text-gray-200">{poem.title}</p>}
           {poem.text && poem.text !== poem.title && (
