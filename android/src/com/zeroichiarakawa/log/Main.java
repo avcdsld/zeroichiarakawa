@@ -19,7 +19,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-/** サイトの /log/write をそのまま開く。ここで足すのは、端末の写真と朝の通知だけ。 */
+/** サイトの /log/write をそのまま開く。ここで足すのは、端末の写真、朝の通知、ほかのアプリへの共有だけ。 */
 public class Main extends Activity {
     private String site;
     private WebView view;
@@ -39,6 +39,7 @@ public class Main extends Activity {
         // ページの側は、この印を見て端末の写真を並べる。
         settings.setUserAgentString(settings.getUserAgentString() + " LogApp/1");
 
+        view.addJavascriptInterface(new Share(this), "LogApp");
         view.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest request) {

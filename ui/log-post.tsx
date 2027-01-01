@@ -1,6 +1,9 @@
 import { Fragment } from 'react';
 import type { Post } from '#/lib/db';
+import { t } from '#/lib/i18n';
+import { CodeCard } from '#/ui/code-card';
 import { FadeLink } from '#/ui/fade-link';
+import { Share } from '#/ui/share';
 
 export const codeSrc = (p: Post) => {
   // 直したあとに古い画像が残らないよう、中身から作った番号を付ける。
@@ -41,7 +44,7 @@ function Linked({ text }: { text: string }) {
   );
 }
 
-// 画像の大きさは中身で決まり、前もってはわからないので <img> のまま置く。
+// 写真の大きさは前もってはわからないので <img> のまま置く。
 export function LogPost({
   post,
   href,
@@ -51,10 +54,7 @@ export function LogPost({
   href?: string;
   owner: boolean;
 }) {
-  const images = [
-    ...(post.code ? [{ src: codeSrc(post), alt: post.code }] : []),
-    ...post.photos.map((id) => ({ src: `/log/photo/${id}`, alt: '' })),
-  ];
+  const photos = post.photos.map((id) => `/log/photo/${id}`);
   const day = post.published_at && formatDay(post.published_at);
   return (
     <article>
@@ -63,18 +63,27 @@ export function LogPost({
           <Linked text={post.body} />
         </p>
       )}
-      {images.length > 0 && (
-        <div className="mb-4 space-y-4">
-          {images.map(({ src, alt }) => (
-            <img
-              key={src}
-              src={src}
-              alt={alt}
-              loading="lazy"
-              className="max-h-[80vh] max-w-full rounded-lg"
-            />
-          ))}
-        </div>
+      <div className="mb-4 space-y-4 empty:hidden">
+        {post.code && <CodeCard code={post.code} look={post.look} />}
+        {photos.map((src) => (
+          <img
+            key={src}
+            src={src}
+            alt=""
+            loading="lazy"
+            className="max-h-[80vh] max-w-full rounded-lg"
+          />
+        ))}
+      </div>
+      {post.gloss && (
+        <details className="mb-4">
+          <summary className="w-fit cursor-pointer text-xs text-gray-400 hover:opacity-50">
+            {t('Notes', '補足')}
+          </summary>
+          <p className="mt-3 whitespace-pre-wrap text-sm leading-loose text-gray-400">
+            <Linked text={post.gloss} />
+          </p>
+        </details>
       )}
       <p className="flex flex-wrap gap-x-4 text-xs text-gray-500">
         {href ? (
@@ -95,6 +104,13 @@ export function LogPost({
           </FadeLink>
         )}
       </p>
+      {owner && (
+        <Share
+          name={`log-${post.id}`}
+          text={post.body}
+          images={[...(post.code ? [codeSrc(post)] : []), ...photos]}
+        />
+      )}
     </article>
   );
 }

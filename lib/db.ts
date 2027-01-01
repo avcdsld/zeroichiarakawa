@@ -24,6 +24,11 @@ create table if not exists post (
   dropped_at   timestamptz,
   check (published_at is null or dropped_at is null)
 );
+alter table post add column if not exists gloss text;
+update post set gloss = concat_ws(chr(10),
+    nullif(made->'drafts'->((made->>'pick')::int)->>'rule', ''),
+    nullif(made->'drafts'->((made->>'pick')::int)->>'fact', ''))
+  where gloss is null;
 create table if not exists photo (
   id      integer generated always as identity primary key,
   post_id integer not null references post on delete cascade,
@@ -66,6 +71,8 @@ export type Made = {
   seed: string;
   langs: string[];
   shown: string[];
+  photos?: number; // 見せた写真の枚数
+  tokens?: { in: number; out: number }; // 費用のもと。out には考えた分も入る
   drafts: Draft[];
   pick: number;
   why: string;
@@ -77,6 +84,7 @@ export type Post = {
   code: string;
   lang: string;
   look: string;
+  gloss: string | null; // 補足。公開ページでは折りたたんで出す
   made: Made | null;
   note: string;
   created_at: Date;

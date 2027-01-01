@@ -14,6 +14,11 @@ export default async function Page() {
   const [posts, arrived] = await Promise.all([drafts(), seen()]);
   return (
     <>
+      <p className="mb-4 text-right text-xs">
+        <FadeLink href="/log" className="text-gray-400 hover:opacity-50">
+          公開したもの →
+        </FadeLink>
+      </p>
       <Editor />
 
       <section className="mt-24">

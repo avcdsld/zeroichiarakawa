@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { db, type Draft, type Made, type Post } from '#/lib/db';
-import { KINDS, type Kind } from '#/lib/kind';
+import { glossOf, KINDS, type Kind } from '#/lib/kind';
 import { FIRST_NOTE_PROMPT } from '#/lib/note-prompt';
 import { FIRST_PROMPT } from '#/lib/poet-prompt';
 import { works, type Work } from '#/lib/poet-works';
@@ -165,7 +165,7 @@ drafts に四つの案（rule と fact はそれぞれ一文）、pick に選ん
 async function ask<T>(
   content: string | Anthropic.Beta.BetaContentBlockParam[],
   properties: Record<string, unknown>,
-): Promise<{ value: T; model: string }> {
+): Promise<{ value: T; model: string; tokens: Made['tokens'] }> {
   // 断られたときに別のモデルで続ける指定（fallbacks）があるので beta の入口を使う。
   const message = await new Anthropic().beta.messages
     .stream({
@@ -185,7 +185,12 @@ async function ask<T>(
   const text = message.content
     .map((b) => (b.type === 'text' ? b.text : ''))
     .join('');
-  return { value: JSON.parse(text) as T, model: message.model };
+  const { input_tokens, output_tokens } = message.usage;
+  return {
+    value: JSON.parse(text) as T,
+    model: message.model,
+    tokens: { in: input_tokens, out: output_tokens },
+  };
 }
 
 const object = (properties: Record<string, unknown>) => ({
@@ -249,7 +254,7 @@ export async function generate(
   const photo = photos.length ? { photo: { type: 'integer' } } : {};
   const choice = { pick: { type: 'integer' }, why: string };
 
-  const { value, model } =
+  const { value, model, tokens } =
     kind === 'poem'
       ? await ask<Pick<Made, 'drafts' | 'pick' | 'why'>>(
           await withImages(photos, compose({ ...all, langs, shown })),
@@ -278,8 +283,8 @@ export async function generate(
             items: object({ text: string, fact: string, ...photo }),
           },
           ...choice,
-        }).then(({ value, model }) => ({
-          model,
+        }).then(({ value, ...rest }) => ({
+          ...rest,
           value: {
             ...value,
             drafts: value.drafts.map(({ text, ...d }) => ({
@@ -295,8 +300,9 @@ export async function generate(
 
   const id = await sql.begin(async (tx) => {
     const [post] = await tx<{ id: number }[]>`
-      insert into post (body, code, lang)
-      values (${draft.title}, ${draft.code}, ${draft.lang}) returning id`;
+      insert into post (body, code, lang, gloss) values (
+        ${draft.title}, ${draft.code}, ${draft.lang}, ${glossOf(draft)}
+      ) returning id`;
     // 届いた写真は翌日までに消えるので、案のもとになったものだけを下書きの側へ写す。
     const rows = new Map<number, number>();
     for (const n of Array.from(
@@ -320,6 +326,8 @@ export async function generate(
       ...given,
       langs,
       shown: shown.map((p) => title(p.title)),
+      photos: photos.length,
+      tokens,
       ...value,
       drafts: value.drafts.map(({ photo, ...d }) => ({
         ...d,

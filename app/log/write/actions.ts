@@ -43,6 +43,7 @@ export async function save(form: FormData): Promise<Result<number>> {
       code: text(form, 'code').replace(/\s+$/, ''),
       lang: text(form, 'lang').trim(),
       look: asLook(text(form, 'look')),
+      gloss: text(form, 'gloss').trim(),
     };
     const keep = form.getAll('keep').map(Number);
     const files = form
@@ -105,6 +106,9 @@ export async function pick(id: number, n: number) {
         body = made->'drafts'->${n}::int->>'title',
         code = made->'drafts'->${n}::int->>'code',
         lang = made->'drafts'->${n}::int->>'lang',
+        gloss = concat_ws(chr(10),
+          nullif(made->'drafts'->${n}::int->>'rule', ''),
+          nullif(made->'drafts'->${n}::int->>'fact', '')),
         made = jsonb_set(made, '{pick}', to_jsonb(${n}::int))
       where id = ${id} and published_at is null
         and made->'drafts'->${n}::int is not null`;

@@ -3,7 +3,9 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import type { Post } from '#/lib/db';
+import { glossOf } from '#/lib/kind';
 import { asLook, LOOKS } from '#/lib/looks';
+import { Share } from '#/ui/share';
 import { drop, preview, save, unpublish } from './actions';
 import { Recent } from './recent';
 import { button, field, Problem, useAct } from './ui';
@@ -32,6 +34,7 @@ export function Editor({ post }: { post?: Post }) {
   const [code, setCode] = useState(post?.code ?? '');
   const [lang, setLang] = useState(post?.lang ?? '');
   const [look, setLook] = useState<string>(asLook(post?.look ?? ''));
+  const [gloss, setGloss] = useState(post?.gloss ?? '');
   const [photos, setPhotos] = useState<Photo[]>(
     (post?.photos ?? []).map((id) => ({
       key: String(id),
@@ -89,6 +92,7 @@ export function Editor({ post }: { post?: Post }) {
     form.set('code', code);
     form.set('lang', lang);
     form.set('look', look);
+    form.set('gloss', gloss);
     if (publish) form.set('publish', '1');
     for (const p of photos)
       if (p.blob) form.append('photo', p.blob, 'photo.jpg');
@@ -99,6 +103,7 @@ export function Editor({ post }: { post?: Post }) {
       setBody('');
       setCode('');
       setLang('');
+      setGloss('');
       setPhotos([]);
     }
     if (publish) router.push('/log');
@@ -190,6 +195,20 @@ export function Editor({ post }: { post?: Post }) {
         </div>
       )}
 
+      <textarea
+        value={gloss}
+        onChange={(e) => setGloss(e.target.value)}
+        rows={post?.made ? 5 : 2}
+        aria-label="補足"
+        placeholder="補足（公開ページでは折りたたまれる。なくてもよい）"
+        className={`${field} mt-4 leading-loose`}
+      />
+      {post?.made && gloss === glossOf(post.made.drafts[post.made.pick]) && (
+        <p className="mt-1 text-xs leading-loose text-gray-500">
+          補足はモデルの説明のまま。実行や出典では確かめていない。
+        </p>
+      )}
+
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <button
           type="button"
@@ -240,6 +259,14 @@ export function Editor({ post }: { post?: Post }) {
         </label>
       </div>
       <Problem text={error || unread} />
+      <Share
+        name={post ? `log-${post.id}` : 'log'}
+        text={body.trim()}
+        images={[
+          ...(code.trim() && image ? [image] : []),
+          ...photos.map((p) => p.src),
+        ]}
+      />
       <Recent chosen={photos.map((p) => p.key)} onToggle={toggle} />
 
       {post && !post.published_at && !post.dropped_at && (
