@@ -83,7 +83,7 @@ function getEntries(): DiaryEntry[] {
       if (b.date) return 1;
       return b.mtime - a.mtime;
     })
-    .map(({ mtime, date, ...e }) => e);
+    .map(({ mtime, ...e }) => e);
 }
 
 export default function Page() {

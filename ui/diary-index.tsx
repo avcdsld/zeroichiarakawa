@@ -8,7 +8,14 @@ export type DiaryEntry = {
   slugEn: string;
   titleJa: string;
   titleEn: string;
+  date: string;
 };
+
+// 2026-09-14T23:18 -> 2026.9.14, taken from the text itself so that no time zone
+// can move a piece to another day.
+function formatDate(date: string) {
+  return date.slice(0, 10).split('-').map(Number).join('.');
+}
 
 export function DiaryIndex({ entries }: { entries: DiaryEntry[] }) {
   return (
@@ -32,7 +39,10 @@ export function DiaryIndex({ entries }: { entries: DiaryEntry[] }) {
               const className =
                 'text-base text-gray-300 transition-opacity hover:opacity-70';
               return (
-                <li key={e.slugJa}>
+                <li
+                  key={e.slugJa}
+                  className="flex items-baseline justify-between gap-6"
+                >
                   {t(
                     <a href={`/diary/${e.slugEn}`} className={className}>
                       {e.titleEn}
@@ -40,6 +50,14 @@ export function DiaryIndex({ entries }: { entries: DiaryEntry[] }) {
                     <a href={`/diary/${e.slugJa}`} className={className}>
                       {e.titleJa}
                     </a>,
+                  )}
+                  {e.date && (
+                    <time
+                      dateTime={e.date}
+                      className="shrink-0 text-sm text-gray-400"
+                    >
+                      {formatDate(e.date)}
+                    </time>
                   )}
                 </li>
               );
