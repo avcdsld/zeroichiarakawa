@@ -95,6 +95,16 @@ export function LogPost({
         )}
         {post.lang && <span>{post.lang}</span>}
         {post.made && <span>生成：{post.made.model}</span>}
+        {/* 本人には、下の「画像を保存」がある。 */}
+        {post.code && !owner && (
+          <a
+            href={codeSrc(post)}
+            download={`log-${post.id}.png`}
+            className="hover:opacity-50"
+          >
+            {t('Save as image', '画像で保存')}
+          </a>
+        )}
         {owner && (
           <FadeLink
             href={`/log/write/${post.id}`}
