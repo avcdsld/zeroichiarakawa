@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NOW</title>
+    <meta name="date" content="2026-03-05" />
+    <meta
+      name="description"
+      content="A small program in Michelson, written to tell someone I am alive."
+    />
+    <meta name="author" content="Zeroichi Arakawa" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="NOW" />
+    <meta
+      property="og:description"
+      content="A small program in Michelson, written to tell someone I am alive."
+    />
+    <meta property="og:url" content="https://zeroichiarakawa.com/diary/now" />
+    <meta
+      property="og:image"
+      content="https://zeroichiarakawa.com/images/og.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        background: #0a0a0b;
+        color: #d4d4d8;
+        font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+        font-size: 17px;
+        line-height: 1.85;
+        -webkit-text-size-adjust: 100%;
+      }
+      nav,
+      main {
+        max-width: 34em;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      nav {
+        padding-top: 24px;
+      }
+      main {
+        padding-top: 88px;
+        padding-bottom: 96px;
+      }
+      a {
+        color: inherit;
+        text-decoration-color: #52525b;
+        text-underline-offset: 0.25em;
+      }
+      nav a {
+        color: #a1a1aa;
+        font-size: 13px;
+        text-decoration: none;
+      }
+      a:hover {
+        opacity: 0.6;
+      }
+      h1,
+      h2 {
+        color: #f4f4f5;
+        font-weight: 600;
+        line-height: 1.6;
+      }
+      h1 {
+        margin: 0;
+        font-size: 28px;
+      }
+      h2 {
+        margin: 4em 0 1.2em;
+        font-size: 19px;
+      }
+      p {
+        margin: 0 0 1.4em;
+      }
+      header {
+        margin-bottom: 72px;
+      }
+      header p {
+        margin: 12px 0 0;
+        color: #a1a1aa;
+        font-size: 14px;
+      }
+      pre {
+        margin: 2em 0;
+        overflow-x: auto;
+        font-size: 15px;
+        line-height: 2;
+      }
+      code {
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: 600;
+      }
+      ul,
+      ul + p {
+        font-size: 14px;
+        line-height: 1.85;
+      }
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      ul + p {
+        margin-top: 2.4em;
+      }
+      li {
+        margin-bottom: 0.8em;
+        overflow-wrap: anywhere;
+      }
+      footer {
+        margin-top: 88px;
+        color: #a1a1aa;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="/diary">← diary</a></nav>
+    <main>
+      <header>
+        <h1>NOW</h1>
+        <p>Zeroichi Arakawa<br />March 5, 2026</p>
+      </header>
+      <p>
+        Do you know a language called Michelson? It is a stack-based, low-level
+        language for smart contracts on the Tezos blockchain. Its name comes
+        from the physicist Albert Michelson — the man who set out to verify the
+        existence of the ether, and instead discovered that there was none.
+      </p>
+      <p>
+        I wrote a small program in this language to tell someone I am alive.
+      </p>
+      <pre><code>parameter string;
+storage (pair timestamp string);
+code { CAR;
+       NOW;
+       PAIR;
+       NIL operation;
+       PAIR }
+</code></pre>
+      <p>
+        It takes a string, pairs it with a timestamp, and stores it. That is
+        all.
+      </p>
+      <p>
+        The <code>NOW</code> it returns, however, is the blockchain's idea of
+        the present — not the moment I sent the transaction. And nowhere in this
+        contract is there an instruction to verify the contents of the received
+        string. Whether I write "I am still alive" or "I am not alive", the code
+        executes in exactly the same way.
+      </p>
+      <p>
+        What this contract records is the <em>fact of transmission,</em> not
+        proof of life.
+      </p>
+      <p>
+        You could call this a limitation. Or you could consider that everything
+        outside the chain simply does not exist within this protocol. In the
+        context of Mail Art, it resembles a postmark on a letter. Someone, at
+        some point, sent something. Nothing more, nothing less.
+      </p>
+      <p>
+        A declaration of the unverifiable, written in a language of
+        verification. In that, I find a contemporary form of Still Alive.
+      </p>
+      <p>Sent.</p>
+      <p><a href="https://x.com/hashtag/LatencyLedger">#LatencyLedger</a></p>
+      <footer>
+        First published on
+        <a href="https://x.com/arandoros/status/2029274619367309495">X</a
+        >.<br />
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">Copyleft</a> 🄯
+        2026 Zeroichi Arakawa.
+      </footer>
+    </main>
+  </body>
+</html>
